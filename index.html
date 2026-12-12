@@ -19,7 +19,7 @@ nav{display:flex;gap:25px;font:10px Arial;letter-spacing:1.5px;text-transform:up
 a{color:inherit;text-decoration:none}
 .hero{min-height:680px;padding:180px 8% 110px;color:white;display:flex;align-items:center;background:linear-gradient(90deg,#071914dd,#07191435),url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=85') center/cover}
 .hero div{max-width:700px}
-.eyebrow{font:10px Arial;letter-spacing:4px;text-transform:uppercase;color:#b18b4e}
+.eyebrow{font:10px Arial;letter-spacing:4px;text-transform:uppercase;color:#e5c98f}
 .hero h1{font-size:clamp(48px,7vw,88px);font-weight:400;line-height:1;margin:22px 0}
 .hero p{font:15px/1.9 Arial;max-width:520px;color:#eee}
 .btn{background:var(--gold);color:#14231e;border:0;padding:16px 24px;display:inline-block;font:10px Arial;letter-spacing:1.6px;text-transform:uppercase;cursor:pointer}
@@ -42,11 +42,14 @@ section{padding:90px 8%}
 .feature p{color:#d5ddd7}
 footer{background:#0b1916;color:#eee;padding:50px 8%;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap;font:11px/1.8 Arial}
 .notice{text-align:center;padding:15px;font:10px Arial;color:#77827b}
-#message{display:none;grid-column:1/-1;background:#edf5ee;padding:16px;font:13px/1.7 Arial;color:#285b3d}
+#message{display:none;grid-column:1/-1;background:#edf5ee;padding:24px;font:14px/1.8 Arial;color:#285b3d}
+#bookingSummary{white-space:pre-line;margin:12px 0}
 .offer{background:#e9e0cf;text-align:center;padding:48px 8%;margin:0 8%}
 .offer h2{font-size:clamp(36px,5vw,58px);font-weight:400;margin:12px 0}
 .offer p{font:14px/1.8 Arial;max-width:680px;margin:0 auto 22px;color:#52635b}
 .wa-btn{margin-top:12px;background:var(--gold);border:0;padding:12px 18px;font:10px Arial;letter-spacing:1px;cursor:pointer;color:#14231e}
+.message-actions{margin-top:15px}
+.message-actions button{width:auto}
 @media(max-width:800px){
 nav{display:none}
 .booking{grid-template-columns:1fr 1fr}
@@ -121,6 +124,7 @@ section{padding:65px 6%}
 </div>
 
 <button class="btn" type="submit">CHECK AVAILABILITY</button>
+
 <div id="message" aria-live="polite"></div>
 </form>
 
@@ -206,58 +210,60 @@ const WHATSAPP_NUMBER = '919521205463';
 
 const ci = document.getElementById('ci');
 const co = document.getElementById('co');
+const msg = document.getElementById('message');
 
 const d = new Date();
 const today = new Date(
   d.getTime() - d.getTimezoneOffset() * 60000
-).toISOString().slice(0, 10);
+).toISOString().slice(0,10);
 
 ci.min = today;
 co.min = today;
 
-ci.addEventListener('change', function() {
+ci.addEventListener('change', function(){
   co.min = ci.value;
-  if (co.value && co.value <= ci.value) {
+  if(co.value && co.value <= ci.value){
     co.value = '';
   }
 });
 
-function openWhatsApp(message) {
+document.querySelectorAll('[data-room]').forEach(function(button){
+  button.addEventListener('click', function(){
+    document.getElementById('roomtype').value = button.dataset.room;
+    document.getElementById('book').scrollIntoView({
+      behavior:'smooth'
+    });
+  });
+});
+
+let currentBookingMessage = '';
+
+function openWhatsApp(message){
   const url = 'https://wa.me/' + WHATSAPP_NUMBER +
     '?text=' + encodeURIComponent(message);
 
   window.location.href = url;
 }
 
-document.querySelectorAll('[data-room]').forEach(function(button) {
-  button.addEventListener('click', function() {
-    document.getElementById('roomtype').value = button.dataset.room;
-    document.getElementById('book').scrollIntoView({
-      behavior: 'smooth'
-    });
-  });
-});
+document.getElementById('book').addEventListener('submit', function(e){
+  e.preventDefault();
 
-document.getElementById('book').addEventListener('submit', function(event) {
-  event.preventDefault();
-
-  if (!ci.value || !co.value || co.value <= ci.value) {
-    alert('Please select valid check-in and check-out dates. Check-out must be after check-in.');
+  if(!ci.value || !co.value || co.value <= ci.value){
+    msg.style.display = 'block';
+    msg.textContent =
+      'Please select valid dates. Check-out must be after check-in.';
     return;
   }
 
-  const guests = document.getElementById('guests').value;
-  const room = document.getElementById('roomtype').value;
-
-  const details =
+  currentBookingMessage =
 `Hello Palm Royale Dubai,
 
 I would like to enquire about a room booking.
 
 Check-in: ${ci.value}
 Check-out: ${co.value}
-Guests: ${guests}
-Room preference: ${room}
+Guests: ${document.getElementById('guests').value}
+Room preference: ${document.getElementById('roomtype').value}
 
 I would also like to know the terms of the advertised 50% offer.
 
@@ -265,10 +271,37 @@ Please confirm availability and the final price.
 
 Thank you.`;
 
-  openWhatsApp(details);
+  msg.style.display = 'block';
+
+  msg.innerHTML = `
+    <strong>Enquiry details ready.</strong>
+    <div id="bookingSummary"></div>
+    <div class="message-actions">
+      <button class="btn" type="button" id="bookWhatsApp">
+        BOOK ON WHATSAPP
+      </button>
+    </div>
+    <p>Availability is not live-checked here. Your stay is not reserved until the hotel confirms it.</p>
+  `;
+
+  document.getElementById('bookingSummary').textContent =
+`Hello Palm Royale Dubai, I would like to check room availability.
+
+Check-in: ${ci.value}
+Check-out: ${co.value}
+Guests: ${document.getElementById('guests').value}
+Room preference: ${document.getElementById('roomtype').value}
+
+I would also like to know the terms of the advertised 50% offer.`;
+
+  document.getElementById('bookWhatsApp').addEventListener('click', function(){
+    openWhatsApp(currentBookingMessage);
+  });
+
+  msg.scrollIntoView({behavior:'smooth', block:'nearest'});
 });
 
-document.getElementById('footerWhatsApp').addEventListener('click', function() {
+document.getElementById('footerWhatsApp').addEventListener('click', function(){
   openWhatsApp(
     'Hello Palm Royale Dubai, I would like to enquire about room bookings and the 50% offer. Please share availability and rates.'
   );
