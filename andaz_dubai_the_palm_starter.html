@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Luxury stay booking website for Andaz Dubai The Palm.">
+<title>Andaz Dubai The Palm | Luxury Stay</title>
+<style>
+:root{--ink:#14211e;--gold:#c6a66a;--cream:#f7f4ed;--muted:#6c7772;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream)}
+a{color:inherit;text-decoration:none}.top{background:#101c19;color:#f7f4ed;padding:10px 5%;display:flex;justify-content:space-between;gap:15px;font:11px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+header{position:absolute;z-index:2;top:40px;left:0;width:100%;padding:25px 5%;display:flex;align-items:center;justify-content:space-between;color:white;border-bottom:1px solid #ffffff55}
+.brand{font-size:22px;letter-spacing:3px}.brand small{display:block;font:10px Arial,sans-serif;letter-spacing:4px;margin-top:5px;text-align:center}
+nav{display:flex;gap:28px;font:11px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.navbook{border:1px solid var(--gold);padding:13px 20px;color:white}
+.hero{min-height:690px;background:linear-gradient(90deg,#0d1b19d9,#0d1b1940),url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=85') center/cover;display:flex;align-items:center;padding:170px 8% 100px;color:white}
+.hero-copy{max-width:700px}.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#e4c98f}
+h1{font-size:clamp(48px,7vw,88px);font-weight:400;line-height:1.02;margin:22px 0}.hero p{font:16px/1.8 Arial,sans-serif;color:#eee;max-width:520px}
+.goldbtn{display:inline-block;background:var(--gold);color:#17221e;padding:16px 26px;border:0;font:11px Arial,sans-serif;letter-spacing:1.7px;text-transform:uppercase;cursor:pointer;margin-top:20px}
+.booking{position:relative;z-index:1;margin:-42px auto 0;width:min(1100px,92%);background:white;box-shadow:0 15px 45px #15231d20;padding:25px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:15px;align-items:end}
+.field label{display:block;font:10px Arial,sans-serif;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:9px}
+.field input,.field select{width:100%;border:0;border-bottom:1px solid #d9ddd8;background:white;padding:9px 2px;font:15px Arial,sans-serif;color:var(--ink);min-width:0}
+.booking button{margin:0;white-space:nowrap}
+section{padding:95px 8%}.intro{text-align:center;max-width:760px;margin:auto}.intro h2,.sectionhead h2{font-size:clamp(34px,4vw,52px);font-weight:400;margin:15px 0}.intro p,.sectionhead p{font:15px/1.9 Arial,sans-serif;color:var(--muted)}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:45px}.room{background:white}.room img{width:100%;height:230px;object-fit:cover;display:block}.roombody{padding:25px}.roombody h3{font-size:25px;font-weight:400;margin:0 0 10px}.roombody p{font:13px/1.7 Arial,sans-serif;color:var(--muted);min-height:65px}.roombody a{font:10px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:6px}
+.experience{background:#172622;color:white;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.experience img{width:100%;height:440px;object-fit:cover}.experience p{font:14px/1.9 Arial,sans-serif;color:#d3dbd5}
+footer{background:#0e1916;color:#e9e5dc;padding:55px 8%;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font:12px/1.8 Arial,sans-serif}
+.note{font:11px/1.6 Arial,sans-serif;color:#777;text-align:center;padding:18px}
+#bookingMessage{grid-column:1/-1;font:13px Arial,sans-serif;color:#2e654a;display:none}
+@media(max-width:800px){nav{display:none}.booking{grid-template-columns:1fr 1fr}.booking button{grid-column:1/-1}.rooms{grid-template-columns:1fr}.experience{grid-template-columns:1fr}.experience img{height:300px}.hero{min-height:610px}section{padding:70px 6%}}
+@media(max-width:480px){.top{font-size:9px}.booking{grid-template-columns:1fr}.booking button{grid-column:auto}.hero{padding-left:7%;padding-right:7%}}
+</style>
+</head>
+<body>
+<div class="top"><span>PALM JUMEIRAH · DUBAI · UAE</span><span>Reservations · +971 XX XXX XXXX</span></div>
+<header>
+  <div class="brand">ANDAZ <small>DUBAI THE PALM</small></div>
+  <nav><a href="#rooms">Rooms</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <a class="navbook" href="#reserve">BOOK YOUR STAY</a>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">A distinctive island escape</div>
+    <h1>Discover a different side of Dubai.</h1>
+    <p>Make space for extraordinary moments on Palm Jumeirah. Explore thoughtfully designed stays, memorable dining and the spirit of the city by the sea.</p>
+    <a class="goldbtn" href="#rooms">EXPLORE THE STAY</a>
+  </div>
+</section>
+<form class="booking" id="reserve">
+  <div class="field"><label for="arrival">Check in</label><input id="arrival" type="date" required></div>
+  <div class="field"><label for="departure">Check out</label><input id="departure" type="date" required></div>
+  <div class="field"><label for="guests">Guests</label><select id="guests"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5+ Guests</option></select></div>
+  <div class="field"><label for="roomtype">Room type</label><select id="roomtype"><option>Any room</option><option>Standard Room</option><option>Sea View Room</option><option>Suite</option></select></div>
+  <button class="goldbtn" type="submit">CHECK AVAILABILITY</button>
+  <div id="bookingMessage">Your dates have been captured. Live availability and secure payment will be enabled after the hotel booking system is connected.</div>
+</form>
+<section id="rooms">
+  <div class="intro"><div class="eyebrow">Stay your way</div><h2>Rooms & Suites</h2><p>Find your own rhythm with spaces designed for comfort, calm and the views of Palm Jumeirah. Room descriptions and images below are starter placeholders to be replaced with approved hotel content.</p></div>
+  <div class="rooms">
+    <article class="room"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80" alt="Elegant hotel bedroom"><div class="roombody"><h3>Deluxe Room</h3><p>A welcoming retreat with considered details and room to unwind.</p><a href="#reserve" data-room="Deluxe Room">SELECT ROOM</a></div></article>
+    <article class="room"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80" alt="Luxury hotel room"><div class="roombody"><h3>Sea View Room</h3><p>Wake up to a refreshing outlook and a little more horizon.</p><a href="#reserve" data-room="Sea View Room">SELECT ROOM</a></div></article>
+    <article class="room"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" alt="Luxury hotel suite"><div class="roombody"><h3>Suite</h3><p>More space to settle in, relax and make the stay your own.</p><a href="#reserve" data-room="Suite">SELECT ROOM</a></div></article>
+  </div>
+</section>
+<section class="experience" id="experience">
+  <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85" alt="Resort swimming pool">
+  <div><div class="eyebrow">The Palm, Dubai</div><h2 style="font-size:clamp(36px,4vw,54px);font-weight:400">An island state of mind.</h2><p>From sunlit afternoons to evenings made for discovery, let the destination set the pace. Add the hotel's verified dining, wellness and experience details here before publishing.</p><a class="goldbtn" href="#contact">PLAN YOUR VISIT</a></div>
+</section>
+</main>
+<div class="note">Website starter preview. This page does not yet check live room inventory, create confirmed reservations or collect payments.</div>
+<footer id="contact"><div><div class="brand">ANDAZ DUBAI THE PALM</div><p>Palm Jumeirah, Dubai, United Arab Emirates</p></div><div><b>RESERVATIONS</b><br>Official phone and email to be added<br>Official address and map link to be verified</div><div><b>IMPORTANT</b><br>Brand assets, hotel details and booking integration require authorized hotel-provided information.</div></footer>
+<script>
+const arrival=document.getElementById('arrival'), departure=document.getElementById('departure');
+const today=new Date(); const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+arrival.min=localToday; departure.min=localToday;
+arrival.addEventListener('change',()=>{departure.min=arrival.value;if(departure.value && departure.value<=arrival.value) departure.value='';});
+document.querySelectorAll('[data-room]').forEach(link=>link.addEventListener('click',()=>{document.getElementById('roomtype').value=link.dataset.room;}));
+document.getElementById('reserve').addEventListener('submit',e=>{e.preventDefault();if(departure.value<=arrival.value){alert('Check-out date must be after check-in date.');return;}document.getElementById('bookingMessage').style.display='block';});
+</script>
+</body>
+</html>
