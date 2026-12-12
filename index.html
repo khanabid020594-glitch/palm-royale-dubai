@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Palm Royale Dubai | Luxury Island Stay</title>
+
 <style>
 :root{--green:#10231f;--gold:#c8a96d;--cream:#f6f2e9}
 *{box-sizing:border-box}
@@ -18,7 +19,7 @@ nav{display:flex;gap:25px;font:10px Arial;letter-spacing:1.5px;text-transform:up
 a{color:inherit;text-decoration:none}
 .hero{min-height:680px;padding:180px 8% 110px;color:white;display:flex;align-items:center;background:linear-gradient(90deg,#071914dd,#07191435),url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=85') center/cover}
 .hero div{max-width:700px}
-.eyebrow{font:10px Arial;letter-spacing:4px;text-transform:uppercase;color:#e5c98f}
+.eyebrow{font:10px Arial;letter-spacing:4px;text-transform:uppercase;color:#b18b4e}
 .hero h1{font-size:clamp(48px,7vw,88px);font-weight:400;line-height:1;margin:22px 0}
 .hero p{font:15px/1.9 Arial;max-width:520px;color:#eee}
 .btn{background:var(--gold);color:#14231e;border:0;padding:16px 24px;display:inline-block;font:10px Arial;letter-spacing:1.6px;text-transform:uppercase;cursor:pointer}
@@ -46,8 +47,6 @@ footer{background:#0b1916;color:#eee;padding:50px 8%;display:flex;justify-conten
 .offer h2{font-size:clamp(36px,5vw,58px);font-weight:400;margin:12px 0}
 .offer p{font:14px/1.8 Arial;max-width:680px;margin:0 auto 22px;color:#52635b}
 .wa-btn{margin-top:12px;background:var(--gold);border:0;padding:12px 18px;font:10px Arial;letter-spacing:1px;cursor:pointer;color:#14231e}
-.message-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
-.message-actions .btn{border:0}
 @media(max-width:800px){
 nav{display:none}
 .booking{grid-template-columns:1fr 1fr}
@@ -63,6 +62,7 @@ section{padding:65px 6%}
 }
 </style>
 </head>
+
 <body>
 
 <div class="top">PALM JUMEIRAH · DUBAI · UNITED ARAB EMIRATES</div>
@@ -78,6 +78,7 @@ section{padding:65px 6%}
 </header>
 
 <main>
+
 <div class="hero">
 <div>
 <div class="eyebrow">A refined island escape</div>
@@ -92,10 +93,12 @@ section{padding:65px 6%}
 <label for="ci">Check-in</label>
 <input id="ci" type="date" required>
 </div>
+
 <div>
 <label for="co">Check-out</label>
 <input id="co" type="date" required>
 </div>
+
 <div>
 <label for="guests">Guests</label>
 <select id="guests">
@@ -106,6 +109,7 @@ section{padding:65px 6%}
 <option>5+ Guests</option>
 </select>
 </div>
+
 <div>
 <label for="roomtype">Room preference</label>
 <select id="roomtype">
@@ -115,6 +119,7 @@ section{padding:65px 6%}
 <option>Royale Suite</option>
 </select>
 </div>
+
 <button class="btn" type="submit">CHECK AVAILABILITY</button>
 <div id="message" aria-live="polite"></div>
 </form>
@@ -134,6 +139,7 @@ section{padding:65px 6%}
 </div>
 
 <div class="rooms">
+
 <article class="room">
 <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80" alt="Deluxe hotel room">
 <div>
@@ -160,6 +166,7 @@ section{padding:65px 6%}
 <button type="button" data-room="Royale Suite">CHOOSE THIS ROOM</button>
 </div>
 </article>
+
 </div>
 </section>
 
@@ -171,6 +178,7 @@ section{padding:65px 6%}
 <p>From poolside afternoons to evenings by the water, shape your stay around the moments that matter. Verified dining, wellness and guest details can be added next.</p>
 </div>
 </section>
+
 </main>
 
 <div class="notice">Availability and rates are confirmed by the reservations team. A booking is not confirmed until you receive written confirmation from the hotel.</div>
@@ -180,11 +188,13 @@ section{padding:65px 6%}
 <div class="logo">PALM ROYALE<small>D U B A I</small></div>
 <p>Palm Jumeirah, Dubai, UAE</p>
 </div>
+
 <div>
 <b>CONTACT & RESERVATIONS</b><br>
 Contact us directly on WhatsApp for booking enquiries.<br>
 <button class="wa-btn" type="button" id="footerWhatsApp">BOOK ON WHATSAPP</button>
 </div>
+
 <div>
 <b>GUEST SERVICES</b><br>
 Room details, policies and payment terms to be confirmed.
@@ -194,42 +204,50 @@ Room details, policies and payment terms to be confirmed.
 <script>
 const WHATSAPP_NUMBER = '919521205463';
 
-function openWhatsApp(message){
-  const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
-  window.open(url, '_blank');
-}
-
 const ci = document.getElementById('ci');
 const co = document.getElementById('co');
-const msg = document.getElementById('message');
 
 const d = new Date();
-const today = new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+const today = new Date(
+  d.getTime() - d.getTimezoneOffset() * 60000
+).toISOString().slice(0, 10);
 
 ci.min = today;
 co.min = today;
 
-ci.addEventListener('change', () => {
+ci.addEventListener('change', function() {
   co.min = ci.value;
-  if(co.value && co.value <= ci.value) co.value = '';
+  if (co.value && co.value <= ci.value) {
+    co.value = '';
+  }
 });
 
-document.querySelectorAll('[data-room]').forEach(b => {
-  b.addEventListener('click', () => {
-    document.getElementById('roomtype').value = b.dataset.room;
-    document.getElementById('book').scrollIntoView({behavior:'smooth'});
+function openWhatsApp(message) {
+  const url = 'https://wa.me/' + WHATSAPP_NUMBER +
+    '?text=' + encodeURIComponent(message);
+
+  window.location.href = url;
+}
+
+document.querySelectorAll('[data-room]').forEach(function(button) {
+  button.addEventListener('click', function() {
+    document.getElementById('roomtype').value = button.dataset.room;
+    document.getElementById('book').scrollIntoView({
+      behavior: 'smooth'
+    });
   });
 });
 
-document.getElementById('book').addEventListener('submit', e => {
-  e.preventDefault();
+document.getElementById('book').addEventListener('submit', function(event) {
+  event.preventDefault();
 
-  msg.style.display = 'block';
-
-  if(!ci.value || !co.value || co.value <= ci.value){
-    msg.textContent = 'Please choose a valid check-in and check-out date. Check-out must be after check-in.';
+  if (!ci.value || !co.value || co.value <= ci.value) {
+    alert('Please select valid check-in and check-out dates. Check-out must be after check-in.');
     return;
   }
+
+  const guests = document.getElementById('guests').value;
+  const room = document.getElementById('roomtype').value;
 
   const details =
 `Hello Palm Royale Dubai,
@@ -238,8 +256,8 @@ I would like to enquire about a room booking.
 
 Check-in: ${ci.value}
 Check-out: ${co.value}
-Guests: ${document.getElementById('guests').value}
-Room preference: ${document.getElementById('roomtype').value}
+Guests: ${guests}
+Room preference: ${room}
 
 I would also like to know the terms of the advertised 50% offer.
 
@@ -247,20 +265,10 @@ Please confirm availability and the final price.
 
 Thank you.`;
 
-  msg.innerHTML =
-    '<strong>Booking enquiry details are ready.</strong><br>' +
-    'Click below to send your booking enquiry on WhatsApp.' +
-    '<div class="message-actions">' +
-    '<button class="btn" type="button" id="bookWhatsApp">BOOK ON WHATSAPP</button>' +
-    '</div>' +
-    '<small>Your booking will be confirmed only after the hotel replies.</small>';
-
-  document.getElementById('bookWhatsApp').addEventListener('click', () => {
-    openWhatsApp(details);
-  });
+  openWhatsApp(details);
 });
 
-document.getElementById('footerWhatsApp').addEventListener('click', () => {
+document.getElementById('footerWhatsApp').addEventListener('click', function() {
   openWhatsApp(
     'Hello Palm Royale Dubai, I would like to enquire about room bookings and the 50% offer. Please share availability and rates.'
   );
