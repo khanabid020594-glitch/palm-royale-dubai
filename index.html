@@ -1,4 +1,4 @@
-
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -228,14 +228,24 @@ section{padding:90px 8%}
   gap:24px;
   margin-top:45px;
 }
-.room{background:white}
+.room{
+  background:white;
+  box-shadow:0 8px 28px #0000000d;
+  display:flex;
+  flex-direction:column;
+}
 .room img{
   width:100%;
   height:230px;
   object-fit:cover;
   display:block;
 }
-.room div{padding:24px}
+.room-content{
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
 .room h3{
   font-size:25px;
   font-weight:400;
@@ -246,14 +256,88 @@ section{padding:90px 8%}
   color:#718078;
   min-height:60px;
 }
+.room-price{
+  border-top:1px solid #e8e5df;
+  border-bottom:1px solid #e8e5df;
+  padding:17px 0;
+  margin:8px 0 16px;
+}
+.room-price strong{
+  display:block;
+  font:25px Georgia,serif;
+  color:var(--green);
+}
+.room-price span{
+  display:block;
+  font:13px Arial;
+  color:#718078;
+  margin-top:6px;
+}
+.room-price small{
+  display:block;
+  font:10px Arial;
+  color:#8a928c;
+  margin-top:7px;
+}
+.room-details{
+  list-style:none;
+  padding:0;
+  margin:0 0 20px;
+  font:12px/2 Arial;
+  color:#52635b;
+}
+.room-details li:before{
+  content:"✓";
+  color:#9b7a43;
+  margin-right:9px;
+}
 .room button{
-  background:none;
+  margin-top:auto;
+  background:var(--green);
+  color:white;
   border:0;
-  border-bottom:1px solid var(--gold);
-  padding:0 0 7px;
+  padding:15px 18px;
+  width:100%;
+  font:10px Arial;
+  letter-spacing:1.5px;
+  cursor:pointer;
+}
+.room button:hover{background:#29463d}
+.price-note{
+  text-align:center;
+  font:11px/1.8 Arial;
+  color:#718078;
+  margin-top:25px;
+}
+
+/* BOOKING MESSAGE */
+#message{
+  display:none;
+  grid-column:1/-1;
+  background:#edf5ee;
+  padding:24px;
+  font:14px/1.8 Arial;
+  color:#285b3d;
+}
+#bookingSummary{
+  white-space:pre-line;
+  margin:12px 0;
+}
+.wa-btn{
+  margin-top:12px;
+  background:var(--gold);
+  border:0;
+  padding:12px 18px;
   font:10px Arial;
   letter-spacing:1px;
   cursor:pointer;
+  color:#14231e;
+}
+.message-actions{margin-top:15px}
+.booking-note{
+  font:11px/1.7 Arial;
+  color:#718078;
+  grid-column:1/-1;
 }
 
 /* EXPERIENCE */
@@ -285,32 +369,9 @@ footer{
 .notice{
   text-align:center;
   padding:15px;
-  font:10px Arial;
+  font:10px/1.7 Arial;
   color:#77827b;
 }
-#message{
-  display:none;
-  grid-column:1/-1;
-  background:#edf5ee;
-  padding:24px;
-  font:14px/1.8 Arial;
-  color:#285b3d;
-}
-#bookingSummary{
-  white-space:pre-line;
-  margin:12px 0;
-}
-.wa-btn{
-  margin-top:12px;
-  background:var(--gold);
-  border:0;
-  padding:12px 18px;
-  font:10px Arial;
-  letter-spacing:1px;
-  cursor:pointer;
-  color:#14231e;
-}
-.message-actions{margin-top:15px}
 
 @media(max-width:800px){
   nav{display:none}
@@ -330,6 +391,7 @@ footer{
   .amenity{padding:17px 10px;gap:9px;font-size:12px}
   .amenity-icon{font-size:21px;width:25px}
   header{padding:20px 5%}
+  .offer{margin:0 5%}
 }
 </style>
 </head>
@@ -389,14 +451,19 @@ footer{
   <div>
     <label for="roomtype">Room preference</label>
     <select id="roomtype">
-      <option>Any room</option>
-      <option>Deluxe Room</option>
-      <option>Sea View Room</option>
-      <option>Royale Suite</option>
+      <option value="Any room">Any room</option>
+      <option value="Deluxe Room">Deluxe Room</option>
+      <option value="Sea View Room">Sea View Room</option>
+      <option value="Royale Suite">Royale Suite</option>
     </select>
   </div>
 
   <button class="btn" type="submit">CHECK AVAILABILITY</button>
+
+  <div class="booking-note">
+    Select your preferred room and dates. Our reservations team will confirm availability and the final offer.
+  </div>
+
   <div id="message" aria-live="polite"></div>
 </form>
 
@@ -407,7 +474,7 @@ footer{
   <a class="btn" href="#book">CHECK AVAILABILITY</a>
 </section>
 
-<!-- NEW HOTEL DESCRIPTION AND AMENITIES SECTION -->
+<!-- HOTEL DESCRIPTION AND AMENITIES -->
 <section class="hotel-details" id="about">
 
   <div class="description">
@@ -430,96 +497,101 @@ footer{
 
   <div class="amenities-grid">
 
-    <div class="amenity">
-      <span class="amenity-icon">⌁</span>
-      Free Internet Access
-    </div>
-
-    <div class="amenity">
-      <span class="amenity-icon">♨</span>
-      On-Site Restaurant
-    </div>
-
-    <div class="amenity">
-      <span class="amenity-icon">♧</span>
-      Room Service
-    </div>
-
-    <div class="amenity">
-      <span class="amenity-icon">⚖</span>
-      Fitness Center
-    </div>
-
-    <div class="amenity">
-      <span class="amenity-icon">≋</span>
-      Swimming Pool
-    </div>
-
-    <div class="amenity">
-      <span class="amenity-icon">✿</span>
-      Spa & Wellness
-    </div>
-
-    <div class="amenity">
-      <span class="amenity-icon">▣</span>
-      In-Room Entertainment
-    </div>
-
-    <div class="amenity">
-      <span class="amenity-icon">▤</span>
-      Business Services
-    </div>
-
-    <div class="amenity">
-      <span class="amenity-icon">♧</span>
-      Laundry Service
-    </div>
-
-    <div class="amenity">
-      <span class="amenity-icon">♙</span>
-      Concierge Service
-    </div>
+    <div class="amenity"><span class="amenity-icon">⌁</span>Free Internet Access</div>
+    <div class="amenity"><span class="amenity-icon">♨</span>On-Site Restaurant</div>
+    <div class="amenity"><span class="amenity-icon">♧</span>Room Service</div>
+    <div class="amenity"><span class="amenity-icon">⚖</span>Fitness Center</div>
+    <div class="amenity"><span class="amenity-icon">≋</span>Swimming Pool</div>
+    <div class="amenity"><span class="amenity-icon">✿</span>Spa & Wellness</div>
+    <div class="amenity"><span class="amenity-icon">▣</span>In-Room Entertainment</div>
+    <div class="amenity"><span class="amenity-icon">▤</span>Business Services</div>
+    <div class="amenity"><span class="amenity-icon">♧</span>Laundry Service</div>
+    <div class="amenity"><span class="amenity-icon">♙</span>Concierge Service</div>
 
   </div>
 </section>
 
+<!-- UPDATED ROOM SECTION -->
 <section id="rooms">
   <div class="intro">
     <div class="eyebrow">Stay in your own style</div>
     <h2>Rooms & Suites</h2>
-    <p>Beautifully considered spaces for slow mornings, restful nights and time well spent. Explore our featured room categories. Contact our reservations team to confirm current availability and final rates.</p>
+    <p>Beautifully considered spaces for slow mornings, restful nights and time well spent. Choose your preferred room category and enquire directly with our reservations team.</p>
   </div>
 
   <div class="rooms">
 
     <article class="room">
       <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80" alt="Deluxe hotel room">
-      <div>
+      <div class="room-content">
         <h3>Deluxe Room</h3>
         <p>A calm, welcoming retreat with considered details and space to unwind.</p>
-        <button type="button" data-room="Deluxe Room">CHOOSE THIS ROOM</button>
+
+        <div class="room-price">
+          <strong>₹32,000 <span style="display:inline;font:13px Arial;color:#718078">/ night</span></strong>
+          <span>Approx. US$360 / night</span>
+          <small>Displayed room rate. Final offer confirmed by hotel.</small>
+        </div>
+
+        <ul class="room-details">
+          <li>Comfort-focused room category</li>
+          <li>Relaxing stay experience</li>
+          <li>Room details confirmed on enquiry</li>
+        </ul>
+
+        <button type="button" data-room="Deluxe Room">RESERVE THIS ROOM</button>
       </div>
     </article>
 
     <article class="room">
       <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80" alt="Sea view hotel room">
-      <div>
+      <div class="room-content">
         <h3>Sea View Room</h3>
         <p>Wake up to a refreshing outlook and a little more horizon each day.</p>
-        <button type="button" data-room="Sea View Room">CHOOSE THIS ROOM</button>
+
+        <div class="room-price">
+          <strong>₹38,000 <span style="display:inline;font:13px Arial;color:#718078">/ night</span></strong>
+          <span>Approx. US$425 / night</span>
+          <small>Displayed room rate. Final offer confirmed by hotel.</small>
+        </div>
+
+        <ul class="room-details">
+          <li>Sea view room category</li>
+          <li>Relaxing stay experience</li>
+          <li>Room details confirmed on enquiry</li>
+        </ul>
+
+        <button type="button" data-room="Sea View Room">RESERVE THIS ROOM</button>
       </div>
     </article>
 
     <article class="room">
       <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" alt="Luxury suite">
-      <div>
+      <div class="room-content">
         <h3>Royale Suite</h3>
         <p>Extra space to settle in, recharge and make the stay your own.</p>
-        <button type="button" data-room="Royale Suite">CHOOSE THIS ROOM</button>
+
+        <div class="room-price">
+          <strong>₹48,000 <span style="display:inline;font:13px Arial;color:#718078">/ night</span></strong>
+          <span>Approx. US$540 / night</span>
+          <small>Displayed room rate. Final offer confirmed by hotel.</small>
+        </div>
+
+        <ul class="room-details">
+          <li>Suite room category</li>
+          <li>Extra space to relax</li>
+          <li>Room details confirmed on enquiry</li>
+        </ul>
+
+        <button type="button" data-room="Royale Suite">RESERVE THIS ROOM</button>
       </div>
     </article>
 
   </div>
+
+  <p class="price-note">
+    Prices are displayed per night in INR and approximate USD. Special offers, taxes, inclusions and final payable rates will be confirmed by the hotel on WhatsApp.
+  </p>
 </section>
 
 <section class="feature" id="experience">
@@ -535,7 +607,7 @@ footer{
 
 <div class="notice">
   Availability and rates are confirmed by the reservations team.
-  A booking is not confirmed until you receive written confirmation from the hotel.
+  An enquiry is not a confirmed reservation until you receive written confirmation from the hotel.
 </div>
 
 <footer id="contact">
@@ -565,6 +637,13 @@ const WHATSAPP_NUMBER = '919521205463';
 const ci = document.getElementById('ci');
 const co = document.getElementById('co');
 const msg = document.getElementById('message');
+const roomSelect = document.getElementById('roomtype');
+
+const roomRates = {
+  "Deluxe Room": { inr: "₹32,000", usd: "US$360" },
+  "Sea View Room": { inr: "₹38,000", usd: "US$425" },
+  "Royale Suite": { inr: "₹48,000", usd: "US$540" }
+};
 
 const d = new Date();
 const today = new Date(
@@ -575,18 +654,22 @@ ci.min = today;
 co.min = today;
 
 ci.addEventListener('change', function(){
-  co.min = ci.value;
+  co.min = ci.value || today;
   if(co.value && co.value <= ci.value){
     co.value = '';
   }
 });
 
+function selectRoom(roomName){
+  roomSelect.value = roomName;
+  document.getElementById('book').scrollIntoView({
+    behavior:'smooth'
+  });
+}
+
 document.querySelectorAll('[data-room]').forEach(function(button){
   button.addEventListener('click', function(){
-    document.getElementById('roomtype').value = button.dataset.room;
-    document.getElementById('book').scrollIntoView({
-      behavior:'smooth'
-    });
+    selectRoom(button.dataset.room);
   });
 });
 
@@ -608,6 +691,13 @@ document.getElementById('book').addEventListener('submit', function(e){
     return;
   }
 
+  const selectedRoom = roomSelect.value;
+  const rate = roomRates[selectedRoom];
+
+  const priceText = rate
+    ? rate.inr + ' / night (' + rate.usd + ' approx.)'
+    : 'Please quote the available room rates.';
+
   currentBookingMessage =
 `Hello Palm Royale Dubai,
 
@@ -616,36 +706,32 @@ I would like to enquire about a room booking.
 Check-in: ${ci.value}
 Check-out: ${co.value}
 Guests: ${document.getElementById('guests').value}
-Room preference: ${document.getElementById('roomtype').value}
+Room preference: ${selectedRoom}
+Displayed room rate: ${priceText}
 
-I would also like to know the terms of the advertised 50% offer.
-
-Please confirm availability and the final price.
+Please confirm availability and share your best special offer, final price, taxes and booking terms.
 
 Thank you.`;
 
   msg.style.display = 'block';
 
   msg.innerHTML = `
-    <strong>Enquiry details ready.</strong>
+    <strong>Your booking enquiry is ready.</strong>
     <div id="bookingSummary"></div>
     <div class="message-actions">
       <button class="btn" type="button" id="bookWhatsApp">
-        BOOK ON WHATSAPP
+        SEND ENQUIRY ON WHATSAPP
       </button>
     </div>
-    <p>Availability is not live-checked here. Your stay is not reserved until the hotel confirms it.</p>
+    <p>Your enquiry does not confirm a reservation. The hotel will confirm availability and booking details directly.</p>
   `;
 
   document.getElementById('bookingSummary').textContent =
-`Hello Palm Royale Dubai, I would like to check room availability.
-
-Check-in: ${ci.value}
+`Check-in: ${ci.value}
 Check-out: ${co.value}
 Guests: ${document.getElementById('guests').value}
-Room preference: ${document.getElementById('roomtype').value}
-
-I would also like to know the terms of the advertised 50% offer.`;
+Room: ${selectedRoom}
+Displayed rate: ${priceText}`;
 
   document.getElementById('bookWhatsApp').addEventListener('click', function(){
     openWhatsApp(currentBookingMessage);
@@ -656,10 +742,11 @@ I would also like to know the terms of the advertised 50% offer.`;
 
 document.getElementById('footerWhatsApp').addEventListener('click', function(){
   openWhatsApp(
-    'Hello Palm Royale Dubai, I would like to enquire about room bookings and the 50% offer. Please share availability and rates.'
+    'Hello Palm Royale Dubai, I would like to enquire about room bookings, room rates and available special offers. Please share availability and booking terms.'
   );
 });
 </script>
 
 </body>
 </html>
+```
