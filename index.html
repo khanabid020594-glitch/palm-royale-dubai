@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -38,7 +39,7 @@ header{
   align-items:center;
   color:white;
   border-bottom:1px solid #ffffff55;
-  z-index:5;
+  z-index:10;
 }
 .logo{
   font-size:22px;
@@ -59,17 +60,56 @@ nav{
   text-transform:uppercase;
 }
 a{color:inherit;text-decoration:none}
+.btn{
+  background:var(--gold);
+  color:#14231e;
+  border:0;
+  padding:16px 24px;
+  display:inline-block;
+  font:10px Arial;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+
+/* LUXURY IMAGE SLIDER */
 .hero{
-  min-height:680px;
+  min-height:720px;
   padding:180px 8% 110px;
   color:white;
   display:flex;
   align-items:center;
-  background:
-    linear-gradient(90deg,#071914dd,#07191435),
-    url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=85') center/cover;
+  position:relative;
+  overflow:hidden;
+  background:#071914;
 }
-.hero div{max-width:700px}
+.hero-slides{
+  position:absolute;
+  inset:0;
+  z-index:0;
+}
+.hero-slide{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity 1.5s ease;
+}
+.hero-slide.active{opacity:1}
+.hero:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#071914dd,#07191455 65%,#07191435);
+  z-index:1;
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:700px;
+}
 .eyebrow{
   font:10px Arial;
   letter-spacing:4px;
@@ -88,17 +128,24 @@ a{color:inherit;text-decoration:none}
   max-width:520px;
   color:#eee;
 }
-.btn{
-  background:var(--gold);
-  color:#14231e;
-  border:0;
-  padding:16px 24px;
-  display:inline-block;
-  font:10px Arial;
-  letter-spacing:1.6px;
-  text-transform:uppercase;
+.slider-dots{
+  position:absolute;
+  z-index:3;
+  bottom:35px;
+  left:8%;
+  display:flex;
+  gap:10px;
+}
+.slider-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  border:1px solid white;
+  background:transparent;
   cursor:pointer;
 }
+.slider-dot.active{background:var(--gold);border-color:var(--gold)}
+
 .booking{
   width:92%;
   max-width:1100px;
@@ -111,7 +158,7 @@ a{color:inherit;text-decoration:none}
   grid-template-columns:repeat(4,1fr) auto;
   gap:16px;
   align-items:end;
-  z-index:2;
+  z-index:4;
 }
 label{
   display:block;
@@ -195,7 +242,6 @@ section{padding:90px 8%}
 .amenities-grid{
   display:grid;
   grid-template-columns:repeat(4,1fr);
-  gap:0;
   max-width:1100px;
   margin:auto;
   border-top:1px solid #e8e5df;
@@ -309,7 +355,7 @@ section{padding:90px 8%}
   margin-top:25px;
 }
 
-/* GUEST EXPERIENCE / REVIEWS */
+/* GUEST REVIEWS */
 .reviews-section{
   background:#f6f2e9;
   padding:75px 6%;
@@ -322,9 +368,7 @@ section{padding:90px 8%}
   gap:35px;
   align-items:center;
 }
-.reviews-heading{
-  text-align:center;
-}
+.reviews-heading{text-align:center}
 .reviews-heading h2{
   font-size:clamp(32px,4vw,42px);
   font-weight:400;
@@ -413,6 +457,12 @@ section{padding:90px 8%}
 }
 .feature p{color:#d5ddd7}
 
+.notice{
+  text-align:center;
+  padding:15px;
+  font:10px/1.7 Arial;
+  color:#77827b;
+}
 footer{
   background:#0b1916;
   color:#eee;
@@ -422,12 +472,6 @@ footer{
   gap:25px;
   flex-wrap:wrap;
   font:11px/1.8 Arial;
-}
-.notice{
-  text-align:center;
-  padding:15px;
-  font:10px/1.7 Arial;
-  color:#77827b;
 }
 
 @media(max-width:800px){
@@ -442,7 +486,7 @@ footer{
 @media(max-width:520px){
   .booking,.rooms{grid-template-columns:1fr}
   .booking button{grid-column:auto}
-  .hero{min-height:600px;padding-left:7%}
+  .hero{min-height:620px;padding:170px 7% 100px}
   section{padding:65px 6%}
   .hotel-details{padding:65px 6%}
   .amenities-grid{grid-template-columns:1fr 1fr}
@@ -451,6 +495,7 @@ footer{
   header{padding:20px 5%}
   .offer{margin:0 5%}
   .review-cards{grid-template-columns:1fr}
+  .slider-dots{left:7%}
 }
 </style>
 </head>
@@ -477,12 +522,39 @@ footer{
 
 <main>
 
+<!-- AUTOMATIC LUXURY IMAGE SLIDER -->
 <div class="hero">
-  <div>
+  <div class="hero-slides">
+    <img class="hero-slide active"
+      src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=85"
+      alt="Dubai luxury skyline">
+    <img class="hero-slide"
+      src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=2000&q=85"
+      alt="Luxury resort swimming pool">
+    <img class="hero-slide"
+      src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=2000&q=85"
+      alt="Elegant luxury hotel bedroom">
+    <img class="hero-slide"
+      src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2000&q=85"
+      alt="Luxury hotel exterior">
+    <img class="hero-slide"
+      src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=2000&q=85"
+      alt="Luxury hotel suite">
+  </div>
+
+  <div class="hero-content">
     <div class="eyebrow">A refined island escape</div>
     <h1>Where the Palm meets the extraordinary.</h1>
     <p>Discover a world of relaxed elegance, thoughtful comfort and memorable moments by the Arabian Gulf.</p>
     <a class="btn" href="#rooms">DISCOVER PALM ROYALE</a>
+  </div>
+
+  <div class="slider-dots" aria-label="Slideshow navigation">
+    <button class="slider-dot active" type="button" aria-label="Show image 1"></button>
+    <button class="slider-dot" type="button" aria-label="Show image 2"></button>
+    <button class="slider-dot" type="button" aria-label="Show image 3"></button>
+    <button class="slider-dot" type="button" aria-label="Show image 4"></button>
+    <button class="slider-dot" type="button" aria-label="Show image 5"></button>
   </div>
 </div>
 
@@ -535,7 +607,6 @@ footer{
 </section>
 
 <section class="hotel-details" id="about">
-
   <div class="description">
     <div class="eyebrow">Discover Palm Royale</div>
     <h2>A Stay Beyond Expectations</h2>
@@ -598,6 +669,7 @@ footer{
           <li>Flat-screen TV</li>
           <li>Electric Kettle</li>
           <li>Free Wi-Fi</li>
+          <li>Breakfast Included</li>
         </ul>
         <button type="button" data-room="Deluxe Room">RESERVE THIS ROOM</button>
       </div>
@@ -624,6 +696,7 @@ footer{
           <li>Flat-screen TV</li>
           <li>Electric Kettle</li>
           <li>Free Wi-Fi</li>
+          <li>Breakfast Included</li>
         </ul>
         <button type="button" data-room="Sea View Room">RESERVE THIS ROOM</button>
       </div>
@@ -650,6 +723,7 @@ footer{
           <li>Flat-screen TV</li>
           <li>Electric Kettle</li>
           <li>Free Wi-Fi</li>
+          <li>Breakfast Included</li>
         </ul>
         <button type="button" data-room="Royale Suite">RESERVE THIS ROOM</button>
       </div>
@@ -662,7 +736,7 @@ footer{
   </p>
 </section>
 
-<!-- GUEST REVIEWS SECTION -->
+<!-- GUEST REVIEWS -->
 <section class="reviews-section" id="guest-reviews">
   <div class="reviews-inner">
 
@@ -670,13 +744,10 @@ footer{
       <div class="eyebrow">Guest Experiences</div>
       <h2>Our Guests Love Us</h2>
       <div class="review-stars">★★★★★</div>
-      <p class="reviews-tagline">
-        A Memorable Stay in Dubai
-      </p>
+      <p class="reviews-tagline">A Memorable Stay in Dubai</p>
     </div>
 
     <div class="review-cards">
-
       <div class="review-card">
         <div class="review-stars">★★★★★</div>
         <h3>Thoughtful Comfort</h3>
@@ -694,8 +765,8 @@ footer{
         <h3>Warm Hospitality</h3>
         <p>Enjoy a welcoming atmosphere throughout your stay.</p>
       </div>
-
     </div>
+
   </div>
 </section>
 
@@ -745,11 +816,12 @@ const msg = document.getElementById('message');
 const roomSelect = document.getElementById('roomtype');
 
 const roomRates = {
-  "Deluxe Room": { inr: "₹32,000", usd: "US$360" },
-  "Sea View Room": { inr: "₹38,000", usd: "US$425" },
-  "Royale Suite": { inr: "₹48,000", usd: "US$540" }
+  "Deluxe Room": {inr:"₹32,000",usd:"US$360"},
+  "Sea View Room": {inr:"₹38,000",usd:"US$425"},
+  "Royale Suite": {inr:"₹48,000",usd:"US$540"}
 };
 
+/* DATE VALIDATION */
 const d = new Date();
 const today = new Date(
   d.getTime() - d.getTimezoneOffset() * 60000
@@ -758,15 +830,16 @@ const today = new Date(
 ci.min = today;
 co.min = today;
 
-ci.addEventListener('change', function(){
+ci.addEventListener('change',function(){
   co.min = ci.value || today;
   if(co.value && co.value <= ci.value){
     co.value = '';
   }
 });
 
+/* ROOM SELECTION */
 document.querySelectorAll('[data-room]').forEach(function(button){
-  button.addEventListener('click', function(){
+  button.addEventListener('click',function(){
     roomSelect.value = button.dataset.room;
     document.getElementById('book').scrollIntoView({
       behavior:'smooth'
@@ -774,15 +847,15 @@ document.querySelectorAll('[data-room]').forEach(function(button){
   });
 });
 
-let currentBookingMessage = '';
-
+/* WHATSAPP */
 function openWhatsApp(message){
   const url = 'https://wa.me/' + WHATSAPP_NUMBER +
     '?text=' + encodeURIComponent(message);
   window.location.href = url;
 }
 
-document.getElementById('book').addEventListener('submit', function(e){
+/* BOOKING ENQUIRY */
+document.getElementById('book').addEventListener('submit',function(e){
   e.preventDefault();
 
   if(!ci.value || !co.value || co.value <= ci.value){
@@ -799,7 +872,7 @@ document.getElementById('book').addEventListener('submit', function(e){
     ? rate.inr + ' / night (' + rate.usd + ' approx.)'
     : 'Please quote the available room rates.';
 
-  currentBookingMessage =
+  const bookingMessage =
 `Hello Palm Royale Dubai,
 
 I would like to enquire about a room booking.
@@ -815,7 +888,6 @@ Please confirm availability and share your best special offer, final price, taxe
 Thank you.`;
 
   msg.style.display = 'block';
-
   msg.innerHTML = `
     <strong>Your booking enquiry is ready.</strong>
     <div id="bookingSummary"></div>
@@ -824,30 +896,64 @@ Thank you.`;
         SEND ENQUIRY ON WHATSAPP
       </button>
     </div>
-    <p>Your enquiry does not confirm a reservation. The hotel will confirm availability and booking details directly.</p>
+    <p>Availability is not live-checked here. Your stay is not reserved until the hotel confirms it.</p>
   `;
 
   document.getElementById('bookingSummary').textContent =
-`Check-in: ${ci.value}
+`Hello Palm Royale Dubai, I would like to check room availability.
+
+Check-in: ${ci.value}
 Check-out: ${co.value}
 Guests: ${document.getElementById('guests').value}
-Room: ${selectedRoom}
+Room preference: ${selectedRoom}
 Displayed rate: ${priceText}`;
 
-  document.getElementById('bookWhatsApp').addEventListener('click', function(){
-    openWhatsApp(currentBookingMessage);
+  document.getElementById('bookWhatsApp').addEventListener('click',function(){
+    openWhatsApp(bookingMessage);
   });
 
-  msg.scrollIntoView({behavior:'smooth', block:'nearest'});
+  msg.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 
-document.getElementById('footerWhatsApp').addEventListener('click', function(){
+/* FOOTER WHATSAPP */
+document.getElementById('footerWhatsApp').addEventListener('click',function(){
   openWhatsApp(
-    'Hello Palm Royale Dubai, I would like to enquire about room bookings, room rates and available special offers. Please share availability and booking terms.'
+    'Hello Palm Royale Dubai, I would like to enquire about room bookings and your special offers. Please share availability and rates.'
   );
 });
+
+/* AUTOMATIC HERO SLIDER */
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.slider-dot');
+let currentSlide = 0;
+let slideTimer;
+
+function showSlide(index){
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+
+  currentSlide = index;
+
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+
+function startSlider(){
+  clearInterval(slideTimer);
+  slideTimer = setInterval(function(){
+    showSlide((currentSlide + 1) % slides.length);
+  },5000);
+}
+
+dots.forEach(function(dot,index){
+  dot.addEventListener('click',function(){
+    showSlide(index);
+    startSlider();
+  });
+});
+
+startSlider();
 </script>
 
 </body>
 </html>
-```
