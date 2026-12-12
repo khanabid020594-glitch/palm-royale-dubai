@@ -310,6 +310,64 @@ section{padding:90px 8%}
   margin-top:25px;
 }
 
+/* GUEST EXPERIENCE / REVIEWS */
+.reviews-section{
+  background:#f6f2e9;
+  padding:75px 6%;
+}
+.reviews-inner{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:35px;
+  align-items:center;
+}
+.reviews-heading{
+  text-align:center;
+}
+.reviews-heading h2{
+  font-size:clamp(32px,4vw,42px);
+  font-weight:400;
+  margin:14px 0;
+}
+.review-stars{
+  color:#c88d2b;
+  font-size:30px;
+  letter-spacing:5px;
+  margin:15px 0;
+}
+.reviews-tagline{
+  font:13px/1.8 Arial;
+  color:#718078;
+}
+.review-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.review-card{
+  background:#fff;
+  border:1px solid #e8dcc8;
+  padding:25px 17px;
+  text-align:center;
+  border-radius:5px;
+}
+.review-card h3{
+  font-size:19px;
+  font-weight:400;
+  margin:12px 0;
+}
+.review-card p{
+  font:13px/1.8 Arial;
+  color:#52635b;
+  margin:0;
+}
+.review-card .review-stars{
+  font-size:20px;
+  margin:0;
+}
+
 /* BOOKING MESSAGE */
 #message{
   display:none;
@@ -380,6 +438,7 @@ footer{
   .rooms{grid-template-columns:1fr 1fr}
   .feature{grid-template-columns:1fr}
   .amenities-grid{grid-template-columns:1fr 1fr}
+  .reviews-inner{grid-template-columns:1fr}
 }
 @media(max-width:520px){
   .booking,.rooms{grid-template-columns:1fr}
@@ -392,6 +451,7 @@ footer{
   .amenity-icon{font-size:21px;width:25px}
   header{padding:20px 5%}
   .offer{margin:0 5%}
+  .review-cards{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -409,6 +469,7 @@ footer{
     <a href="#about">About</a>
     <a href="#amenities">Amenities</a>
     <a href="#rooms">Rooms & Suites</a>
+    <a href="#guest-reviews">Guest Reviews</a>
     <a href="#experience">Experience</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -474,7 +535,6 @@ footer{
   <a class="btn" href="#book">CHECK AVAILABILITY</a>
 </section>
 
-<!-- HOTEL DESCRIPTION AND AMENITIES -->
 <section class="hotel-details" id="about">
 
   <div class="description">
@@ -496,7 +556,6 @@ footer{
   </div>
 
   <div class="amenities-grid">
-
     <div class="amenity"><span class="amenity-icon">⌁</span>Free Internet Access</div>
     <div class="amenity"><span class="amenity-icon">♨</span>On-Site Restaurant</div>
     <div class="amenity"><span class="amenity-icon">♧</span>Room Service</div>
@@ -507,11 +566,9 @@ footer{
     <div class="amenity"><span class="amenity-icon">▤</span>Business Services</div>
     <div class="amenity"><span class="amenity-icon">♧</span>Laundry Service</div>
     <div class="amenity"><span class="amenity-icon">♙</span>Concierge Service</div>
-
   </div>
 </section>
 
-<!-- UPDATED ROOM SECTION -->
 <section id="rooms">
   <div class="intro">
     <div class="eyebrow">Stay in your own style</div>
@@ -526,19 +583,23 @@ footer{
       <div class="room-content">
         <h3>Deluxe Room</h3>
         <p>A calm, welcoming retreat with considered details and space to unwind.</p>
-
         <div class="room-price">
-          <strong>₹32,000 <span style="display:inline;font:13px Arial;color:#718078">/ night</span></strong>
+          <strong>₹32,000 / night</strong>
           <span>Approx. US$360 / night</span>
-          <small>Displayed room rate. Final offer confirmed by hotel.</small>
+          <small>Final offer confirmed by hotel.</small>
         </div>
-
         <ul class="room-details">
-          <li>Comfort-focused room category</li>
-          <li>Relaxing stay experience</li>
-          <li>Room details confirmed on enquiry</li>
+          <li>46 m² room size</li>
+          <li>1 Single Bed and Sofa Bed</li>
+          <li>Private Suite</li>
+          <li>Air Conditioning</li>
+          <li>Ensuite Bathroom</li>
+          <li>Slippers and Wardrobe</li>
+          <li>City View</li>
+          <li>Flat-screen TV</li>
+          <li>Electric Kettle</li>
+          <li>Free Wi-Fi</li>
         </ul>
-
         <button type="button" data-room="Deluxe Room">RESERVE THIS ROOM</button>
       </div>
     </article>
@@ -548,19 +609,23 @@ footer{
       <div class="room-content">
         <h3>Sea View Room</h3>
         <p>Wake up to a refreshing outlook and a little more horizon each day.</p>
-
         <div class="room-price">
-          <strong>₹38,000 <span style="display:inline;font:13px Arial;color:#718078">/ night</span></strong>
+          <strong>₹38,000 / night</strong>
           <span>Approx. US$425 / night</span>
-          <small>Displayed room rate. Final offer confirmed by hotel.</small>
+          <small>Final offer confirmed by hotel.</small>
         </div>
-
         <ul class="room-details">
-          <li>Sea view room category</li>
-          <li>Relaxing stay experience</li>
-          <li>Room details confirmed on enquiry</li>
+          <li>50 m² room size</li>
+          <li>1 Double Bed and Sofa Bed</li>
+          <li>Private Suite</li>
+          <li>Air Conditioning</li>
+          <li>Ensuite Bathroom</li>
+          <li>Slippers and Wardrobe</li>
+          <li>Sea View</li>
+          <li>Flat-screen TV</li>
+          <li>Electric Kettle</li>
+          <li>Free Wi-Fi</li>
         </ul>
-
         <button type="button" data-room="Sea View Room">RESERVE THIS ROOM</button>
       </div>
     </article>
@@ -570,19 +635,23 @@ footer{
       <div class="room-content">
         <h3>Royale Suite</h3>
         <p>Extra space to settle in, recharge and make the stay your own.</p>
-
         <div class="room-price">
-          <strong>₹48,000 <span style="display:inline;font:13px Arial;color:#718078">/ night</span></strong>
+          <strong>₹48,000 / night</strong>
           <span>Approx. US$540 / night</span>
-          <small>Displayed room rate. Final offer confirmed by hotel.</small>
+          <small>Final offer confirmed by hotel.</small>
         </div>
-
         <ul class="room-details">
-          <li>Suite room category</li>
-          <li>Extra space to relax</li>
-          <li>Room details confirmed on enquiry</li>
+          <li>55 m² room size</li>
+          <li>1 King Bed and Larger Sofa Bed</li>
+          <li>Private Suite</li>
+          <li>Air Conditioning</li>
+          <li>Ensuite Bathroom</li>
+          <li>Slippers and Wardrobe</li>
+          <li>Premium View</li>
+          <li>Flat-screen TV</li>
+          <li>Electric Kettle</li>
+          <li>Free Wi-Fi</li>
         </ul>
-
         <button type="button" data-room="Royale Suite">RESERVE THIS ROOM</button>
       </div>
     </article>
@@ -590,8 +659,45 @@ footer{
   </div>
 
   <p class="price-note">
-    Prices are displayed per night in INR and approximate USD. Special offers, taxes, inclusions and final payable rates will be confirmed by the hotel on WhatsApp.
+    Prices are displayed per night in INR and approximate USD. Special offers, taxes, inclusions and final payable rates will be confirmed by the hotel.
   </p>
+</section>
+
+<!-- GUEST REVIEWS SECTION -->
+<section class="reviews-section" id="guest-reviews">
+  <div class="reviews-inner">
+
+    <div class="reviews-heading">
+      <div class="eyebrow">Guest Experiences</div>
+      <h2>Our Guests Love Us</h2>
+      <div class="review-stars">★★★★★</div>
+      <p class="reviews-tagline">
+        A Memorable Stay in Dubai
+      </p>
+    </div>
+
+    <div class="review-cards">
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <h3>Thoughtful Comfort</h3>
+        <p>Discover relaxing spaces and a comfortable stay experience.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <h3>Memorable Moments</h3>
+        <p>Make your Dubai visit special with a stay designed around comfort.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <h3>Warm Hospitality</h3>
+        <p>Enjoy a welcoming atmosphere throughout your stay.</p>
+      </div>
+
+    </div>
+  </div>
 </section>
 
 <section class="feature" id="experience">
@@ -660,16 +766,12 @@ ci.addEventListener('change', function(){
   }
 });
 
-function selectRoom(roomName){
-  roomSelect.value = roomName;
-  document.getElementById('book').scrollIntoView({
-    behavior:'smooth'
-  });
-}
-
 document.querySelectorAll('[data-room]').forEach(function(button){
   button.addEventListener('click', function(){
-    selectRoom(button.dataset.room);
+    roomSelect.value = button.dataset.room;
+    document.getElementById('book').scrollIntoView({
+      behavior:'smooth'
+    });
   });
 });
 
