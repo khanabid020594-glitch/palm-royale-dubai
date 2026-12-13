@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -72,7 +71,7 @@ a{color:inherit;text-decoration:none}
   cursor:pointer;
 }
 
-/* LUXURY IMAGE SLIDER */
+/* MANUAL LUXURY IMAGE SLIDER */
 .hero{
   min-height:720px;
   padding:180px 8% 110px;
@@ -145,6 +144,30 @@ a{color:inherit;text-decoration:none}
   cursor:pointer;
 }
 .slider-dot.active{background:var(--gold);border-color:var(--gold)}
+.slider-arrow{
+  position:absolute;
+  z-index:3;
+  top:50%;
+  transform:translateY(-50%);
+  width:44px;
+  height:44px;
+  border:1px solid #ffffffaa;
+  border-radius:50%;
+  background:#07191466;
+  color:white;
+  font-size:25px;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+}
+.slider-arrow:hover{background:var(--gold);color:var(--green)}
+.slider-arrow.prev{left:22px}
+.slider-arrow.next{right:22px}
+@media(max-width:520px){
+  .slider-arrow{width:36px;height:36px;font-size:20px}
+  .slider-arrow.prev{left:10px}
+  .slider-arrow.next{right:10px}
+}
 
 .booking{
   width:92%;
@@ -155,7 +178,7 @@ a{color:inherit;text-decoration:none}
   padding:24px;
   box-shadow:0 12px 40px #0002;
   display:grid;
-  grid-template-columns:repeat(4,1fr) auto;
+  grid-template-columns:repeat(5,minmax(0,1fr)) auto;
   gap:16px;
   align-items:end;
   z-index:4;
@@ -203,11 +226,95 @@ section{padding:90px 8%}
   font-weight:400;
   margin:12px 0;
 }
+.offer .christmas-label{
+  display:inline-block;
+  border:1px solid #b28b4e;
+  padding:8px 14px;
+  color:#7b5b2b;
+  font:10px Arial;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
 .offer p{
   font:14px/1.8 Arial;
   max-width:680px;
   margin:0 auto 22px;
   color:#52635b;
+}
+
+/* USDT PAYMENT OPTION */
+.usdt-section{
+  margin:35px 8% 0;
+  padding:38px 8%;
+  background:#10231f;
+  color:#fff;
+  text-align:center;
+}
+.usdt-section h2{
+  font-size:clamp(28px,4vw,42px);
+  font-weight:400;
+  margin:12px 0;
+}
+.usdt-section p{
+  max-width:760px;
+  margin:10px auto;
+  color:#d5ddd7;
+  font:14px/1.8 Arial;
+}
+.usdt-pill{
+  display:inline-block;
+  border:1px solid #c8a96d;
+  color:#e8d3a8;
+  padding:8px 13px;
+  font:10px Arial;
+  letter-spacing:1.5px;
+}
+.usdt-warning{
+  max-width:760px;
+  margin:20px auto 0;
+  padding:14px;
+  background:#ffffff12;
+  border:1px solid #ffffff30;
+  color:#f1e5ca;
+  font:12px/1.7 Arial;
+}
+.room-price .usdt-rate{
+  display:block;
+  margin-top:9px;
+  color:#276247;
+  font:13px Arial;
+  font-weight:bold;
+}
+.room-price .usdt-rate small{
+  display:block;
+  color:#718078;
+  font-weight:normal;
+  margin-top:4px;
+  font-size:10px;
+}
+.payment-preview{
+  margin-top:14px;
+  padding:14px;
+  background:#fff8e9;
+  border:1px solid #e6d5b4;
+  color:#5d4927;
+  font:13px/1.7 Arial;
+}
+.payment-preview strong{color:#263d31}
+.payment-unavailable{
+  display:inline-block;
+  margin-top:10px;
+  padding:10px 14px;
+  background:#d8d2c6;
+  color:#555;
+  font:10px Arial;
+  letter-spacing:1px;
+}
+#bookingStatus{
+  font:12px Arial;
+  letter-spacing:1px;
+  color:#285b3d;
+  font-weight:bold;
 }
 
 /* HOTEL DESCRIPTION */
@@ -476,7 +583,7 @@ footer{
 
 @media(max-width:800px){
   nav{display:none}
-  .booking{grid-template-columns:1fr 1fr}
+  .booking{grid-template-columns:repeat(2,minmax(0,1fr))}
   .booking button{grid-column:1/-1}
   .rooms{grid-template-columns:1fr 1fr}
   .feature{grid-template-columns:1fr}
@@ -522,7 +629,7 @@ footer{
 
 <main>
 
-<!-- AUTOMATIC LUXURY IMAGE SLIDER -->
+<!-- MANUAL LUXURY IMAGE SLIDER -->
 <div class="hero">
   <div class="hero-slides">
     <img class="hero-slide active"
@@ -548,6 +655,9 @@ footer{
     <p>Discover a world of relaxed elegance, thoughtful comfort and memorable moments by the Arabian Gulf.</p>
     <a class="btn" href="#rooms">DISCOVER PALM ROYALE</a>
   </div>
+
+  <button class="slider-arrow prev" type="button" id="prevSlide" aria-label="Previous image">‹</button>
+  <button class="slider-arrow next" type="button" id="nextSlide" aria-label="Next image">›</button>
 
   <div class="slider-dots" aria-label="Slideshow navigation">
     <button class="slider-dot active" type="button" aria-label="Show image 1"></button>
@@ -590,6 +700,15 @@ footer{
     </select>
   </div>
 
+  <div>
+    <label for="paymentMethod">Payment preference</label>
+    <select id="paymentMethod" required>
+      <option value="" selected disabled>Select payment preference</option>
+      <option value="USDT TRC20">USDT TRC20 (Christmas 30% OFF)</option>
+      <option value="Other payment method">Other payment method</option>
+    </select>
+  </div>
+
   <button class="btn" type="submit">CHECK AVAILABILITY</button>
 
   <div class="booking-note">
@@ -600,10 +719,21 @@ footer{
 </form>
 
 <section class="offer" id="offer">
-  <div class="eyebrow">Limited-time promotion</div>
-  <h2>Enjoy 50% OFF</h2>
-  <p>Ask our reservations team about the 50% promotional offer when you enquire through WhatsApp. Offer terms, eligible room types and final availability will be confirmed by the hotel.</p>
-  <a class="btn" href="#book">CHECK AVAILABILITY</a>
+  <div class="christmas-label">🎄 Special Christmas Offer · Limited Time Only</div>
+  <h2>Enjoy 30% OFF</h2>
+  <p>Celebrate Christmas at Palm Royale Dubai. Get an exclusive 30% discount when you pay the full confirmed booking amount using USDT on the TRC20 network. This seasonal promotion is available for a limited time only. The hotel will confirm offer validity, room availability and the final payable amount.</p>
+  <a class="btn" href="#book">CLAIM CHRISTMAS OFFER</a>
+</section>
+
+<section class="usdt-section" id="usdt-payment">
+  <div class="usdt-pill">USDT · TRC20 NETWORK · TRUST WALLET</div>
+  <h2>Pay with USDT & Save 30%</h2>
+  <p>Choose USDT TRC20 as your payment preference and receive the limited-time Christmas discount on the full booking amount. The discounted amount will be calculated using your selected room and number of nights.</p>
+  <p>Payment is intended to be made in full after the hotel confirms your booking and final amount.</p>
+  <div class="usdt-warning">
+    <strong>Payment details coming soon.</strong><br>
+    Our official Trust Wallet receiving address and QR code will be added here. Please do not send any USDT until the hotel confirms the booking and shares its official payment details directly.
+  </div>
 </section>
 
 <section class="hotel-details" id="about">
@@ -656,7 +786,10 @@ footer{
         <div class="room-price">
           <strong>₹32,000 / night</strong>
           <span>Approx. US$360 / night</span>
-          <small>Final offer confirmed by hotel.</small>
+          <div class="usdt-rate">₹22,400 / night with USDT
+            <small>30% Christmas discount · Full USDT TRC20 payment</small>
+          </div>
+          <small>Final offer and payable amount confirmed by hotel.</small>
         </div>
         <ul class="room-details">
           <li>46 m² room size</li>
@@ -683,7 +816,10 @@ footer{
         <div class="room-price">
           <strong>₹38,000 / night</strong>
           <span>Approx. US$425 / night</span>
-          <small>Final offer confirmed by hotel.</small>
+          <div class="usdt-rate">₹26,600 / night with USDT
+            <small>30% Christmas discount · Full USDT TRC20 payment</small>
+          </div>
+          <small>Final offer and payable amount confirmed by hotel.</small>
         </div>
         <ul class="room-details">
           <li>50 m² room size</li>
@@ -710,7 +846,10 @@ footer{
         <div class="room-price">
           <strong>₹48,000 / night</strong>
           <span>Approx. US$540 / night</span>
-          <small>Final offer confirmed by hotel.</small>
+          <div class="usdt-rate">₹33,600 / night with USDT
+            <small>30% Christmas discount · Full USDT TRC20 payment</small>
+          </div>
+          <small>Final offer and payable amount confirmed by hotel.</small>
         </div>
         <ul class="room-details">
           <li>55 m² room size</li>
@@ -814,11 +953,12 @@ const ci = document.getElementById('ci');
 const co = document.getElementById('co');
 const msg = document.getElementById('message');
 const roomSelect = document.getElementById('roomtype');
+const paymentSelect = document.getElementById('paymentMethod');
 
 const roomRates = {
-  "Deluxe Room": {inr:"₹32,000",usd:"US$360"},
-  "Sea View Room": {inr:"₹38,000",usd:"US$425"},
-  "Royale Suite": {inr:"₹48,000",usd:"US$540"}
+  "Deluxe Room": {inr:32000, usd:"US$360", discounted:22400},
+  "Sea View Room": {inr:38000, usd:"US$425", discounted:26600},
+  "Royale Suite": {inr:48000, usd:"US$540", discounted:33600}
 };
 
 /* DATE VALIDATION */
@@ -841,9 +981,7 @@ ci.addEventListener('change',function(){
 document.querySelectorAll('[data-room]').forEach(function(button){
   button.addEventListener('click',function(){
     roomSelect.value = button.dataset.room;
-    document.getElementById('book').scrollIntoView({
-      behavior:'smooth'
-    });
+    document.getElementById('book').scrollIntoView({behavior:'smooth'});
   });
 });
 
@@ -862,15 +1000,53 @@ document.getElementById('book').addEventListener('submit',function(e){
     msg.style.display = 'block';
     msg.textContent =
       'Please select valid dates. Check-out must be after check-in.';
+    msg.scrollIntoView({behavior:'smooth',block:'nearest'});
     return;
   }
 
   const selectedRoom = roomSelect.value;
+  const paymentMethod = paymentSelect.value;
   const rate = roomRates[selectedRoom];
+  const checkInDate = new Date(ci.value + 'T00:00:00');
+  const checkOutDate = new Date(co.value + 'T00:00:00');
+  const nights = Math.round((checkOutDate - checkInDate) / 86400000);
+  const guests = document.getElementById('guests').value;
 
   const priceText = rate
-    ? rate.inr + ' / night (' + rate.usd + ' approx.)'
-    : 'Please quote the available room rates.';
+    ? '₹' + rate.inr.toLocaleString('en-IN') + ' / night (approx. ' + rate.usd + ')'
+    : 'Room rate to be confirmed after room selection.';
+
+  let paymentText = '';
+  let amountText = '';
+  let previewHtml = '';
+
+  if(paymentMethod === 'USDT TRC20'){
+    if(rate){
+      const discountedTotal = rate.discounted * nights;
+      amountText = 'Indicative Christmas offer total: ₹' +
+        discountedTotal.toLocaleString('en-IN') +
+        ' for ' + nights + ' night(s), after 30% discount.';
+    } else {
+      amountText = '30% Christmas discount will be calculated after the room category and final rate are confirmed.';
+    }
+    paymentText = 'USDT TRC20 — full booking amount; limited-time Christmas 30% discount requested.';
+    previewHtml = `
+      <div class="payment-preview">
+        <strong>🎄 Christmas USDT offer selected</strong><br>
+        ${amountText}<br>
+        <span>Payment network: USDT TRC20 (TRON) · Wallet: Trust Wallet</span><br>
+        <span>Official wallet address and QR code are not available on the website yet. Do not send payment until the hotel confirms the booking and shares its official payment details.</span>
+        <div class="payment-unavailable">USDT PAYMENT DETAILS COMING SOON</div>
+      </div>`;
+  } else {
+    amountText = 'No automatic 30% discount. Ask the hotel for a special WhatsApp offer.';
+    paymentText = 'Other payment method — please share available payment options and any special offer.';
+    previewHtml = `
+      <div class="payment-preview">
+        <strong>Special offer by enquiry</strong><br>
+        ${amountText}
+      </div>`;
+  }
 
   const bookingMessage =
 `Hello Palm Royale Dubai,
@@ -879,34 +1055,39 @@ I would like to enquire about a room booking.
 
 Check-in: ${ci.value}
 Check-out: ${co.value}
-Guests: ${document.getElementById('guests').value}
+Number of nights: ${nights}
+Guests: ${guests}
 Room preference: ${selectedRoom}
 Displayed room rate: ${priceText}
+Payment preference: ${paymentText}
+${amountText}
 
-Please confirm availability and share your best special offer, final price, taxes and booking terms.
+Please confirm actual room availability, the final payable amount, applicable taxes, payment instructions and booking terms.
 
 Thank you.`;
 
   msg.style.display = 'block';
   msg.innerHTML = `
+    <div id="bookingStatus">AVAILABLE FOR ENQUIRY</div>
     <strong>Your booking enquiry is ready.</strong>
     <div id="bookingSummary"></div>
+    ${previewHtml}
     <div class="message-actions">
       <button class="btn" type="button" id="bookWhatsApp">
         SEND ENQUIRY ON WHATSAPP
       </button>
     </div>
-    <p>Availability is not live-checked here. Your stay is not reserved until the hotel confirms it.</p>
+    <p>“Available for enquiry” does not mean live inventory has been checked or a room is reserved. Your stay is confirmed only after written confirmation from the hotel. The 30% Christmas discount is subject to hotel confirmation and verified full USDT TRC20 payment.</p>
   `;
 
   document.getElementById('bookingSummary').textContent =
-`Hello Palm Royale Dubai, I would like to check room availability.
-
-Check-in: ${ci.value}
+`Check-in: ${ci.value}
 Check-out: ${co.value}
-Guests: ${document.getElementById('guests').value}
+Guests: ${guests}
 Room preference: ${selectedRoom}
-Displayed rate: ${priceText}`;
+Displayed rate: ${priceText}
+Payment preference: ${paymentMethod}
+${amountText}`;
 
   document.getElementById('bookWhatsApp').addEventListener('click',function(){
     openWhatsApp(bookingMessage);
@@ -922,37 +1103,49 @@ document.getElementById('footerWhatsApp').addEventListener('click',function(){
   );
 });
 
-/* AUTOMATIC HERO SLIDER */
-const slides = document.querySelectorAll('.hero-slide');
-const dots = document.querySelectorAll('.slider-dot');
+/* MANUAL HERO SLIDER — NO AUTOMATIC MOVEMENT */
+const slides = Array.from(document.querySelectorAll('.hero-slide'));
+const dots = Array.from(document.querySelectorAll('.slider-dot'));
+const hero = document.querySelector('.hero');
 let currentSlide = 0;
-let slideTimer;
+let touchStartX = 0;
 
 function showSlide(index){
-  slides[currentSlide].classList.remove('active');
-  dots[currentSlide].classList.remove('active');
+  currentSlide = (index + slides.length) % slides.length;
 
-  currentSlide = index;
-
-  slides[currentSlide].classList.add('active');
-  dots[currentSlide].classList.add('active');
+  slides.forEach(function(slide,i){
+    slide.classList.toggle('active',i === currentSlide);
+  });
+  dots.forEach(function(dot,i){
+    dot.classList.toggle('active',i === currentSlide);
+  });
 }
 
-function startSlider(){
-  clearInterval(slideTimer);
-  slideTimer = setInterval(function(){
-    showSlide((currentSlide + 1) % slides.length);
-  },5000);
-}
+document.getElementById('prevSlide').addEventListener('click',function(){
+  showSlide(currentSlide - 1);
+});
+
+document.getElementById('nextSlide').addEventListener('click',function(){
+  showSlide(currentSlide + 1);
+});
 
 dots.forEach(function(dot,index){
   dot.addEventListener('click',function(){
     showSlide(index);
-    startSlider();
   });
 });
 
-startSlider();
+hero.addEventListener('touchstart',function(e){
+  touchStartX = e.changedTouches[0].screenX;
+},{passive:true});
+
+hero.addEventListener('touchend',function(e){
+  const touchEndX = e.changedTouches[0].screenX;
+  const difference = touchEndX - touchStartX;
+  if(Math.abs(difference) > 45){
+    showSlide(currentSlide + (difference < 0 ? 1 : -1));
+  }
+},{passive:true});
 </script>
 
 </body>
