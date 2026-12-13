@@ -1,398 +1,1171 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Palm Royale Dubai | Luxury Island Stay</title>
+
 <style>
-:root{--green:#10231f;--gold:#c8a96d;--cream:#f6f2e9}
+:root{
+  --green:#10231f;
+  --gold:#c8a96d;
+  --cream:#f6f2e9;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--green);font-family:Georgia,serif}
-.top{background:var(--green);color:#eee;padding:10px;text-align:center;font:10px Arial;letter-spacing:2px}
-header{position:absolute;top:35px;left:0;width:100%;padding:24px 6%;display:flex;justify-content:space-between;align-items:center;color:white;border-bottom:1px solid #ffffff55;z-index:10}
-.logo{font-size:22px;letter-spacing:3px;text-align:center}
-.logo small{display:block;font:9px Arial;letter-spacing:5px;margin-top:5px}
-nav{display:flex;gap:25px;font:10px Arial;letter-spacing:1.5px;text-transform:uppercase}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--green);
+  font-family:Georgia,serif;
+}
+.top{
+  background:var(--green);
+  color:#eee;
+  padding:10px;
+  text-align:center;
+  font:10px Arial;
+  letter-spacing:2px;
+}
+header{
+  position:absolute;
+  top:35px;
+  left:0;
+  width:100%;
+  padding:24px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:white;
+  border-bottom:1px solid #ffffff55;
+  z-index:10;
+}
+.logo{
+  font-size:22px;
+  letter-spacing:3px;
+  text-align:center;
+}
+.logo small{
+  display:block;
+  font:9px Arial;
+  letter-spacing:5px;
+  margin-top:5px;
+}
+nav{
+  display:flex;
+  gap:25px;
+  font:10px Arial;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
 a{color:inherit;text-decoration:none}
-.btn{background:var(--gold);color:#14231e;border:0;padding:16px 24px;display:inline-block;font:10px Arial;letter-spacing:1.6px;text-transform:uppercase;cursor:pointer}
-.hero{min-height:720px;padding:180px 8% 110px;color:white;display:flex;align-items:center;position:relative;overflow:hidden;background:#071914}
-.hero-slides{position:absolute;inset:0;z-index:0}
-.hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.5s ease}
+.btn{
+  background:var(--gold);
+  color:#14231e;
+  border:0;
+  padding:16px 24px;
+  display:inline-block;
+  font:10px Arial;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+
+/* LUXURY IMAGE SLIDER */
+.hero{
+  min-height:720px;
+  padding:180px 8% 110px;
+  color:white;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:#071914;
+}
+.hero-slides{
+  position:absolute;
+  inset:0;
+  z-index:0;
+}
+.hero-slide{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity 1.5s ease;
+}
 .hero-slide.active{opacity:1}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071914dd,#07191455 65%,#07191435);z-index:1}
-.hero-content{position:relative;z-index:2;max-width:700px}
-.eyebrow{font:10px Arial;letter-spacing:4px;text-transform:uppercase;color:#b28b4e}
+.hero:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#071914dd,#07191455 65%,#07191435);
+  z-index:1;
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:700px;
+}
+.eyebrow{
+  font:10px Arial;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:#b28b4e;
+}
 .hero .eyebrow{color:#e5c98f}
-.hero h1{font-size:clamp(48px,7vw,88px);font-weight:400;line-height:1;margin:22px 0}
-.hero p{font:15px/1.9 Arial;max-width:520px;color:#eee}
-.slider-dots{position:absolute;z-index:3;bottom:35px;left:8%;display:flex;gap:10px}
-.slider-dot{width:9px;height:9px;border-radius:50%;border:1px solid white;background:transparent;cursor:pointer}
+.hero h1{
+  font-size:clamp(48px,7vw,88px);
+  font-weight:400;
+  line-height:1;
+  margin:22px 0;
+}
+.hero p{
+  font:15px/1.9 Arial;
+  max-width:520px;
+  color:#eee;
+}
+.slider-dots{
+  position:absolute;
+  z-index:3;
+  bottom:35px;
+  left:8%;
+  display:flex;
+  gap:10px;
+}
+.slider-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  border:1px solid white;
+  background:transparent;
+  cursor:pointer;
+}
 .slider-dot.active{background:var(--gold);border-color:var(--gold)}
-.slider-arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid #ffffffaa;border-radius:50%;background:#07191466;color:white;font-size:25px;cursor:pointer;display:grid;place-items:center}
+.slider-arrow{
+  position:absolute;
+  z-index:3;
+  top:50%;
+  transform:translateY(-50%);
+  width:44px;
+  height:44px;
+  border:1px solid #ffffffaa;
+  border-radius:50%;
+  background:#07191466;
+  color:white;
+  font-size:25px;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+}
 .slider-arrow:hover{background:var(--gold);color:var(--green)}
 .slider-arrow.prev{left:22px}
 .slider-arrow.next{right:22px}
-.booking{width:92%;max-width:1100px;margin:-42px auto 0;position:relative;background:white;padding:24px;box-shadow:0 12px 40px #0002;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:16px;align-items:end;z-index:4}
-label{display:block;font:9px Arial;letter-spacing:1.4px;color:#718078;margin-bottom:8px;text-transform:uppercase}
-input,select{width:100%;padding:9px 2px;border:0;border-bottom:1px solid #ccd4ce;background:white;font:14px Arial;color:#10231f}
-section{padding:90px 8%}
-.intro{text-align:center;max-width:760px;margin:auto}
-.intro h2,.feature h2{font-size:clamp(34px,4vw,52px);font-weight:400;margin:15px 0}
-.intro p,.feature p{font:14px/1.9 Arial;color:#718078}
-.offer{background:#e9e0cf;text-align:center;padding:48px 8%;margin:0 8%}
-.offer h2{font-size:clamp(36px,5vw,58px);font-weight:400;margin:12px 0}
-.offer .christmas-label{display:inline-block;border:1px solid #b28b4e;padding:8px 14px;color:#7b5b2b;font:10px Arial;letter-spacing:2px;text-transform:uppercase}
-.offer p{font:14px/1.8 Arial;max-width:680px;margin:0 auto 22px;color:#52635b}
-.usdt-section{margin:35px 8% 0;padding:38px 8%;background:#10231f;color:#fff;text-align:center}
-.usdt-section h2{font-size:clamp(28px,4vw,42px);font-weight:400;margin:12px 0}
-.usdt-section p{max-width:760px;margin:10px auto;color:#d5ddd7;font:14px/1.8 Arial}
-.usdt-pill{display:inline-block;border:1px solid #c8a96d;color:#e8d3a8;padding:8px 13px;font:10px Arial;letter-spacing:1.5px}
-.usdt-warning{max-width:760px;margin:20px auto 0;padding:14px;background:#ffffff12;border:1px solid #ffffff30;color:#f1e5ca;font:12px/1.7 Arial}
-.room-price .usdt-rate{display:block;margin-top:9px;color:#276247;font:13px Arial;font-weight:bold}
-.room-price .usdt-rate small{display:block;color:#718078;font-weight:normal;margin-top:4px;font-size:10px}
-.payment-preview{margin-top:14px;padding:14px;background:#fff8e9;border:1px solid #e6d5b4;color:#5d4927;font:13px/1.7 Arial}
-.payment-preview strong{color:#263d31}
-.payment-unavailable{display:inline-block;margin-top:10px;padding:10px 14px;background:#d8d2c6;color:#555;font:10px Arial;letter-spacing:1px}
-#bookingStatus{font:12px Arial;letter-spacing:1px;color:#285b3d;font-weight:bold}
-.hotel-details{background:#fff;padding:85px 8%}
-.description{max-width:900px;margin:0 auto 55px;text-align:center}
-.description h2{font-size:clamp(34px,4vw,48px);font-weight:400;margin:15px 0 22px}
-.description p{font:15px/2 Arial;color:#59665f;margin:0}
-.amenities-heading{text-align:center;margin-bottom:35px}
-.amenities-heading h2{font-size:clamp(30px,4vw,42px);font-weight:400;margin:12px 0}
-.amenities-grid{display:grid;grid-template-columns:repeat(4,1fr);max-width:1100px;margin:auto;border-top:1px solid #e8e5df;border-left:1px solid #e8e5df}
-.amenity{display:flex;align-items:center;gap:14px;padding:23px 18px;border-right:1px solid #e8e5df;border-bottom:1px solid #e8e5df;font:13px Arial;color:#34433c;min-height:80px}
-.amenity-icon{font-size:25px;width:32px;text-align:center;color:#9b7a43;flex-shrink:0}
-.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:45px}
-.room{background:white;box-shadow:0 8px 28px #0000000d;display:flex;flex-direction:column}
-.room-gallery{display:grid;grid-template-columns:1fr 1fr;gap:3px;overflow:hidden}
-.room-gallery figure{position:relative;margin:0;height:190px;overflow:hidden;background:#e8e5df}
-.room-gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-.room-gallery figure:hover img{transform:scale(1.05)}
-.room-gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 6px;color:#fff;background:linear-gradient(transparent,#000a);font:10px Arial;letter-spacing:1px;text-transform:uppercase;text-align:center}
-.room-content{padding:24px;display:flex;flex-direction:column;flex:1}
-.room h3{font-size:25px;font-weight:400;margin:0}
-.room p{font:12px/1.8 Arial;color:#718078;min-height:60px}
-.room-price{border-top:1px solid #e8e5df;border-bottom:1px solid #e8e5df;padding:17px 0;margin:8px 0 16px}
-.room-price strong{display:block;font:25px Georgia,serif;color:var(--green)}
-.room-price span{display:block;font:13px Arial;color:#718078;margin-top:6px}
-.room-price small{display:block;font:10px Arial;color:#8a928c;margin-top:7px}
-.room-details{list-style:none;padding:0;margin:0 0 20px;font:12px/2 Arial;color:#52635b}
-.room-details li:before{content:"✓";color:#9b7a43;margin-right:9px}
-.room button{margin-top:auto;background:var(--green);color:white;border:0;padding:15px 18px;width:100%;font:10px Arial;letter-spacing:1.5px;cursor:pointer}
-.room button:hover{background:#29463d}
-.price-note{text-align:center;font:11px/1.8 Arial;color:#718078;margin-top:25px}
-.reviews-section{background:#f6f2e9;padding:75px 6%}
-.reviews-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr 2fr;gap:35px;align-items:center}
-.reviews-heading{text-align:center}
-.reviews-heading h2{font-size:clamp(32px,4vw,42px);font-weight:400;margin:14px 0}
-.review-stars{color:#c88d2b;font-size:30px;letter-spacing:5px;margin:15px 0}
-.reviews-tagline{font:13px/1.8 Arial;color:#718078}
-.review-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.review-card{background:#fff;border:1px solid #e8dcc8;padding:25px 17px;text-align:center;border-radius:5px}
-.review-card h3{font-size:19px;font-weight:400;margin:12px 0}
-.review-card p{font:13px/1.8 Arial;color:#52635b;margin:0}
-.review-card .review-stars{font-size:20px;margin:0}
-#message{display:none;grid-column:1/-1;background:#edf5ee;padding:24px;font:14px/1.8 Arial;color:#285b3d}
-#bookingSummary{white-space:pre-line;margin:12px 0}
-.wa-btn{margin-top:12px;background:var(--gold);border:0;padding:12px 18px;font:10px Arial;letter-spacing:1px;cursor:pointer;color:#14231e}
-.message-actions{margin-top:15px}
-.booking-note{font:11px/1.7 Arial;color:#718078;grid-column:1/-1}
-.feature{background:var(--green);color:white;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-.feature img{width:100%;height:420px;object-fit:cover}
-.feature p{color:#d5ddd7}
-.notice{text-align:center;padding:15px;font:10px/1.7 Arial;color:#77827b}
+@media(max-width:520px){
+  .slider-arrow{width:36px;height:36px;font-size:20px}
+  .slider-arrow.prev{left:10px}
+  .slider-arrow.next{right:10px}
+}
 
-/* PREMIUM FOOTER */
-footer{background:#0b1916;color:#eee;padding:58px 7% 28px;font:13px/1.8 Arial}
-.footer-grid{max-width:1250px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;gap:34px}
+.booking{
+  width:92%;
+  max-width:1100px;
+  margin:-42px auto 0;
+  position:relative;
+  background:white;
+  padding:24px;
+  box-shadow:0 12px 40px #0002;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr)) auto;
+  gap:16px;
+  align-items:end;
+  z-index:4;
+}
+label{
+  display:block;
+  font:9px Arial;
+  letter-spacing:1.4px;
+  color:#718078;
+  margin-bottom:8px;
+  text-transform:uppercase;
+}
+input,select{
+  width:100%;
+  padding:9px 2px;
+  border:0;
+  border-bottom:1px solid #ccd4ce;
+  background:white;
+  font:14px Arial;
+  color:#10231f;
+}
+section{padding:90px 8%}
+.intro{
+  text-align:center;
+  max-width:760px;
+  margin:auto;
+}
+.intro h2,.feature h2{
+  font-size:clamp(34px,4vw,52px);
+  font-weight:400;
+  margin:15px 0;
+}
+.intro p,.feature p{
+  font:14px/1.9 Arial;
+  color:#718078;
+}
+.offer{
+  background:#e9e0cf;
+  text-align:center;
+  padding:48px 8%;
+  margin:0 8%;
+}
+.offer h2{
+  font-size:clamp(36px,5vw,58px);
+  font-weight:400;
+  margin:12px 0;
+}
+.offer .christmas-label{
+  display:inline-block;
+  border:1px solid #b28b4e;
+  padding:8px 14px;
+  color:#7b5b2b;
+  font:10px Arial;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.offer p{
+  font:14px/1.8 Arial;
+  max-width:680px;
+  margin:0 auto 22px;
+  color:#52635b;
+}
+
+/* USDT PAYMENT OPTION */
+.usdt-section{
+  margin:35px 8% 0;
+  padding:38px 8%;
+  background:#10231f;
+  color:#fff;
+  text-align:center;
+}
+.usdt-section h2{
+  font-size:clamp(28px,4vw,42px);
+  font-weight:400;
+  margin:12px 0;
+}
+.usdt-section p{
+  max-width:760px;
+  margin:10px auto;
+  color:#d5ddd7;
+  font:14px/1.8 Arial;
+}
+.usdt-pill{
+  display:inline-block;
+  border:1px solid #c8a96d;
+  color:#e8d3a8;
+  padding:8px 13px;
+  font:10px Arial;
+  letter-spacing:1.5px;
+}
+.usdt-warning{
+  max-width:760px;
+  margin:20px auto 0;
+  padding:14px;
+  background:#ffffff12;
+  border:1px solid #ffffff30;
+  color:#f1e5ca;
+  font:12px/1.7 Arial;
+}
+.room-price .usdt-rate{
+  display:block;
+  margin-top:9px;
+  color:#276247;
+  font:13px Arial;
+  font-weight:bold;
+}
+.room-price .usdt-rate small{
+  display:block;
+  color:#718078;
+  font-weight:normal;
+  margin-top:4px;
+  font-size:10px;
+}
+.payment-preview{
+  margin-top:14px;
+  padding:14px;
+  background:#fff8e9;
+  border:1px solid #e6d5b4;
+  color:#5d4927;
+  font:13px/1.7 Arial;
+}
+.payment-preview strong{color:#263d31}
+.payment-unavailable{
+  display:inline-block;
+  margin-top:10px;
+  padding:10px 14px;
+  background:#d8d2c6;
+  color:#555;
+  font:10px Arial;
+  letter-spacing:1px;
+}
+#bookingStatus{
+  font:12px Arial;
+  letter-spacing:1px;
+  color:#285b3d;
+  font-weight:bold;
+}
+
+/* HOTEL DESCRIPTION */
+.hotel-details{
+  background:#fff;
+  padding:85px 8%;
+}
+.description{
+  max-width:900px;
+  margin:0 auto 55px;
+  text-align:center;
+}
+.description h2{
+  font-size:clamp(34px,4vw,48px);
+  font-weight:400;
+  margin:15px 0 22px;
+}
+.description p{
+  font:15px/2 Arial;
+  color:#59665f;
+  margin:0;
+}
+.amenities-heading{
+  text-align:center;
+  margin-bottom:35px;
+}
+.amenities-heading h2{
+  font-size:clamp(30px,4vw,42px);
+  font-weight:400;
+  margin:12px 0;
+}
+.amenities-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  max-width:1100px;
+  margin:auto;
+  border-top:1px solid #e8e5df;
+  border-left:1px solid #e8e5df;
+}
+.amenity{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:23px 18px;
+  border-right:1px solid #e8e5df;
+  border-bottom:1px solid #e8e5df;
+  font:13px Arial;
+  color:#34433c;
+  min-height:80px;
+}
+.amenity-icon{
+  font-size:25px;
+  width:32px;
+  text-align:center;
+  color:#9b7a43;
+  flex-shrink:0;
+}
+
+/* ROOMS */
+.rooms{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  margin-top:45px;
+}
+.room{
+  background:white;
+  box-shadow:0 8px 28px #0000000d;
+  display:flex;
+  flex-direction:column;
+}
+.room-gallery{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3px;
+  overflow:hidden;
+}
+.room-gallery figure{
+  position:relative;
+  margin:0;
+  height:205px;
+  overflow:hidden;
+  background:#e8e5df;
+}
+.room-gallery img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .5s ease;
+}
+.room-gallery figure:hover img{transform:scale(1.05)}
+.room-gallery figcaption{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  padding:8px 6px;
+  color:#fff;
+  background:linear-gradient(transparent,#000a);
+  font:10px Arial;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  text-align:center;
+}
+@media(max-width:520px){.room-gallery figure{height:155px}}
+.room-content{
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+.room h3{
+  font-size:25px;
+  font-weight:400;
+  margin:0;
+}
+.room p{
+  font:12px/1.8 Arial;
+  color:#718078;
+  min-height:60px;
+}
+.room-price{
+  border-top:1px solid #e8e5df;
+  border-bottom:1px solid #e8e5df;
+  padding:17px 0;
+  margin:8px 0 16px;
+}
+.room-price strong{
+  display:block;
+  font:25px Georgia,serif;
+  color:var(--green);
+}
+.room-price span{
+  display:block;
+  font:13px Arial;
+  color:#718078;
+  margin-top:6px;
+}
+.room-price small{
+  display:block;
+  font:10px Arial;
+  color:#8a928c;
+  margin-top:7px;
+}
+.room-details{
+  list-style:none;
+  padding:0;
+  margin:0 0 20px;
+  font:12px/2 Arial;
+  color:#52635b;
+}
+.room-details li:before{
+  content:"✓";
+  color:#9b7a43;
+  margin-right:9px;
+}
+.room button{
+  margin-top:auto;
+  background:var(--green);
+  color:white;
+  border:0;
+  padding:15px 18px;
+  width:100%;
+  font:10px Arial;
+  letter-spacing:1.5px;
+  cursor:pointer;
+}
+.room button:hover{background:#29463d}
+.price-note{
+  text-align:center;
+  font:11px/1.8 Arial;
+  color:#718078;
+  margin-top:25px;
+}
+
+/* GUEST REVIEWS */
+.reviews-section{
+  background:#f6f2e9;
+  padding:75px 6%;
+}
+.reviews-inner{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:35px;
+  align-items:center;
+}
+.reviews-heading{text-align:center}
+.reviews-heading h2{
+  font-size:clamp(32px,4vw,42px);
+  font-weight:400;
+  margin:14px 0;
+}
+.review-stars{
+  color:#c88d2b;
+  font-size:30px;
+  letter-spacing:5px;
+  margin:15px 0;
+}
+.reviews-tagline{
+  font:13px/1.8 Arial;
+  color:#718078;
+}
+.review-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.review-card{
+  background:#fff;
+  border:1px solid #e8dcc8;
+  padding:25px 17px;
+  text-align:center;
+  border-radius:5px;
+}
+.review-card h3{
+  font-size:19px;
+  font-weight:400;
+  margin:12px 0;
+}
+.review-card p{
+  font:13px/1.8 Arial;
+  color:#52635b;
+  margin:0;
+}
+.review-card .review-stars{
+  font-size:20px;
+  margin:0;
+}
+
+/* BOOKING MESSAGE */
+#message{
+  display:none;
+  grid-column:1/-1;
+  background:#edf5ee;
+  padding:24px;
+  font:14px/1.8 Arial;
+  color:#285b3d;
+}
+#bookingSummary{
+  white-space:pre-line;
+  margin:12px 0;
+}
+.wa-btn{
+  margin-top:12px;
+  background:var(--gold);
+  border:0;
+  padding:12px 18px;
+  font:10px Arial;
+  letter-spacing:1px;
+  cursor:pointer;
+  color:#14231e;
+}
+.message-actions{margin-top:15px}
+.booking-note{
+  font:11px/1.7 Arial;
+  color:#718078;
+  grid-column:1/-1;
+}
+
+/* EXPERIENCE */
+.feature{
+  background:var(--green);
+  color:white;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+.feature img{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+}
+.feature p{color:#d5ddd7}
+
+.notice{
+  text-align:center;
+  padding:15px;
+  font:10px/1.7 Arial;
+  color:#77827b;
+}
+footer{
+  background:#0b1916;
+  color:#eee;
+  padding:58px 7% 28px;
+  font:13px/1.8 Arial;
+}
+.footer-grid{
+  max-width:1250px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1.15fr 1fr 1fr 1fr;
+  gap:34px;
+}
 .footer-brand p{color:#b8c1bb;max-width:230px;margin-top:16px}
-.footer-column h3{margin:0 0 18px;color:#fff;font:24px Georgia,serif;font-weight:400}
-.footer-column a{display:block;width:fit-content;margin:7px 0;color:#b8c1bb;font:13px/1.7 Arial;transition:color .2s ease}
+.footer-column h3{
+  margin:0 0 18px;
+  color:#fff;
+  font:24px Georgia,serif;
+  font-weight:400;
+}
+.footer-column a{
+  display:block;
+  width:fit-content;
+  margin:7px 0;
+  color:#b8c1bb;
+  font:13px/1.7 Arial;
+  transition:color .2s ease;
+}
 .footer-column a:hover{color:var(--gold)}
 .footer-contact{margin-top:18px}
-.footer-bottom{max-width:1250px;margin:42px auto 0;padding-top:20px;border-top:1px solid #ffffff28;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#9da9a1;font:11px Arial}
+.footer-bottom{
+  max-width:1250px;
+  margin:42px auto 0;
+  padding-top:20px;
+  border-top:1px solid #ffffff28;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  color:#9da9a1;
+  font:11px Arial;
+}
 .footer-legal-note{max-width:1250px;margin:22px auto 0;color:#89968e;font:11px/1.8 Arial}
+@media(max-width:800px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){
+  footer{padding:45px 7% 24px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:30px 18px}
+  .footer-column h3{font-size:21px}
+  .footer-column a{font-size:12px}
+  .footer-brand{grid-column:1/-1}
+  .footer-bottom{margin-top:30px;display:block;line-height:2}
+}
+
 @media(max-width:800px){
- nav{display:none}
- .booking{grid-template-columns:repeat(2,minmax(0,1fr))}
- .booking button{grid-column:1/-1}
- .rooms{grid-template-columns:1fr 1fr}
- .feature{grid-template-columns:1fr}
- .amenities-grid{grid-template-columns:1fr 1fr}
- .reviews-inner{grid-template-columns:1fr}
- .footer-grid{grid-template-columns:1fr 1fr}
+  nav{display:none}
+  .booking{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .booking button{grid-column:1/-1}
+  .rooms{grid-template-columns:1fr 1fr}
+  .feature{grid-template-columns:1fr}
+  .amenities-grid{grid-template-columns:1fr 1fr}
+  .reviews-inner{grid-template-columns:1fr}
 }
 @media(max-width:520px){
- .slider-arrow{width:36px;height:36px;font-size:20px}
- .slider-arrow.prev{left:10px}.slider-arrow.next{right:10px}
- .room-gallery figure{height:155px}
- footer{padding:48px 7% 28px;background:#101010}
- .footer-grid{grid-template-columns:1fr;gap:38px}
- .footer-brand{grid-column:auto;padding-bottom:8px}
- .footer-brand .logo{font-size:22px;text-align:left}
- .footer-brand .logo small{letter-spacing:5px}
- .footer-brand p{max-width:320px;font-size:14px;line-height:1.8}
- .footer-column h3{font-size:29px;margin:0 0 18px;color:#fff}
- .footer-column a{font-size:17px;line-height:1.65;margin:8px 0;color:#c3c3c3}
- .footer-contact{margin-top:12px}
- .footer-legal-note{font-size:11px;line-height:1.8;margin-top:20px}
- .footer-bottom{margin-top:30px;display:block;line-height:2.2}
- .booking,.rooms{grid-template-columns:1fr}
- .booking button{grid-column:auto}
- .hero{min-height:620px;padding:170px 7% 100px}
- section{padding:65px 6%}
- .hotel-details{padding:65px 6%}
- .amenities-grid{grid-template-columns:1fr 1fr}
- .amenity{padding:17px 10px;gap:9px;font-size:12px}
- .amenity-icon{font-size:21px;width:25px}
- header{padding:20px 5%}
- .offer{margin:0 5%}
- .review-cards{grid-template-columns:1fr}
- .slider-dots{left:7%}
+  .booking,.rooms{grid-template-columns:1fr}
+  .booking button{grid-column:auto}
+  .hero{min-height:620px;padding:170px 7% 100px}
+  section{padding:65px 6%}
+  .hotel-details{padding:65px 6%}
+  .amenities-grid{grid-template-columns:1fr 1fr}
+  .amenity{padding:17px 10px;gap:9px;font-size:12px}
+  .amenity-icon{font-size:21px;width:25px}
+  header{padding:20px 5%}
+  .offer{margin:0 5%}
+  .review-cards{grid-template-columns:1fr}
+  .slider-dots{left:7%}
 }
 </style>
 </head>
+
 <body>
+
 <div class="top">PALM JUMEIRAH · DUBAI · UNITED ARAB EMIRATES</div>
+
 <header>
- <a class="logo" href="#">PALM ROYALE<small>D U B A I</small></a>
- <nav>
-  <a href="#about">About</a><a href="#amenities">Amenities</a><a href="#rooms">Rooms & Suites</a><a href="#guest-reviews">Guest Reviews</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
- </nav>
- <a class="btn" href="#book">RESERVE YOUR STAY</a>
+  <a class="logo" href="#">
+    PALM ROYALE
+    <small>D U B A I</small>
+  </a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#amenities">Amenities</a>
+    <a href="#rooms">Rooms & Suites</a>
+    <a href="#guest-reviews">Guest Reviews</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn" href="#book">RESERVE YOUR STAY</a>
 </header>
+
 <main>
+
+<!-- MANUAL LUXURY IMAGE SLIDER -->
 <div class="hero">
- <div class="hero-slides">
-  <img class="hero-slide active" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=85" alt="Dubai luxury skyline">
-  <img class="hero-slide" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=2000&q=85" alt="Luxury resort swimming pool">
-  <img class="hero-slide" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=2000&q=85" alt="Elegant luxury hotel bedroom">
-  <img class="hero-slide" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2000&q=85" alt="Luxury hotel exterior">
-  <img class="hero-slide" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=2000&q=85" alt="Luxury hotel suite">
- </div>
- <div class="hero-content">
-  <div class="eyebrow">A refined island escape</div>
-  <h1>Where the Palm meets the extraordinary.</h1>
-  <p>Discover a world of relaxed elegance, thoughtful comfort and memorable moments by the Arabian Gulf.</p>
-  <a class="btn" href="#rooms">DISCOVER PALM ROYALE</a>
- </div>
- <button class="slider-arrow prev" type="button" id="prevSlide" aria-label="Previous image">‹</button>
- <button class="slider-arrow next" type="button" id="nextSlide" aria-label="Next image">›</button>
- <div class="slider-dots" aria-label="Slideshow navigation">
-  <button class="slider-dot active" type="button" aria-label="Show image 1"></button>
-  <button class="slider-dot" type="button" aria-label="Show image 2"></button>
-  <button class="slider-dot" type="button" aria-label="Show image 3"></button>
-  <button class="slider-dot" type="button" aria-label="Show image 4"></button>
-  <button class="slider-dot" type="button" aria-label="Show image 5"></button>
- </div>
+  <div class="hero-slides">
+    <img class="hero-slide active"
+      src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=85"
+      alt="Dubai luxury skyline">
+    <img class="hero-slide"
+      src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=2000&q=85"
+      alt="Luxury resort swimming pool">
+    <img class="hero-slide"
+      src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=2000&q=85"
+      alt="Elegant luxury hotel bedroom">
+    <img class="hero-slide"
+      src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2000&q=85"
+      alt="Luxury hotel exterior">
+    <img class="hero-slide"
+      src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=2000&q=85"
+      alt="Luxury hotel suite">
+  </div>
+
+  <div class="hero-content">
+    <div class="eyebrow">A refined island escape</div>
+    <h1>Where the Palm meets the extraordinary.</h1>
+    <p>Discover a world of relaxed elegance, thoughtful comfort and memorable moments by the Arabian Gulf.</p>
+    <a class="btn" href="#rooms">DISCOVER PALM ROYALE</a>
+  </div>
+
+  <button class="slider-arrow prev" type="button" id="prevSlide" aria-label="Previous image">‹</button>
+  <button class="slider-arrow next" type="button" id="nextSlide" aria-label="Next image">›</button>
+
+  <div class="slider-dots" aria-label="Slideshow navigation">
+    <button class="slider-dot active" type="button" aria-label="Show image 1"></button>
+    <button class="slider-dot" type="button" aria-label="Show image 2"></button>
+    <button class="slider-dot" type="button" aria-label="Show image 3"></button>
+    <button class="slider-dot" type="button" aria-label="Show image 4"></button>
+    <button class="slider-dot" type="button" aria-label="Show image 5"></button>
+  </div>
 </div>
 
 <form class="booking" id="book">
- <div><label for="ci">Check-in</label><input id="ci" type="date" required></div>
- <div><label for="co">Check-out</label><input id="co" type="date" required></div>
- <div><label for="guests">Guests</label><select id="guests"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5+ Guests</option></select></div>
- <div><label for="roomtype">Room preference</label><select id="roomtype"><option value="Any room">Any room</option><option value="Deluxe Room">Deluxe Room</option><option value="Sea View Room">Sea View Room</option><option value="Royale Suite">Royale Suite</option></select></div>
- <div><label for="paymentMethod">Payment preference</label><select id="paymentMethod" required><option value="" selected disabled>Select payment preference</option><option value="USDT TRC20">USDT TRC20 (Christmas 30% OFF)</option><option value="Other payment method">Other payment method</option></select></div>
- <button class="btn" type="submit">CHECK AVAILABILITY</button>
- <div class="booking-note">Select your preferred room and dates. Our reservations team will confirm availability and the final offer.</div>
- <div id="message" aria-live="polite"></div>
+  <div>
+    <label for="ci">Check-in</label>
+    <input id="ci" type="date" required>
+  </div>
+
+  <div>
+    <label for="co">Check-out</label>
+    <input id="co" type="date" required>
+  </div>
+
+  <div>
+    <label for="guests">Guests</label>
+    <select id="guests">
+      <option>1 Guest</option>
+      <option selected>2 Guests</option>
+      <option>3 Guests</option>
+      <option>4 Guests</option>
+      <option>5+ Guests</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="roomtype">Room preference</label>
+    <select id="roomtype">
+      <option value="Any room">Any room</option>
+      <option value="Deluxe Room">Deluxe Room</option>
+      <option value="Sea View Room">Sea View Room</option>
+      <option value="Royale Suite">Royale Suite</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="paymentMethod">Payment preference</label>
+    <select id="paymentMethod" required>
+      <option value="" selected disabled>Select payment preference</option>
+      <option value="USDT TRC20">USDT TRC20 (Christmas 30% OFF)</option>
+      <option value="Other payment method">Other payment method</option>
+    </select>
+  </div>
+
+  <button class="btn" type="submit">CHECK AVAILABILITY</button>
+
+  <div class="booking-note">
+    Select your preferred room and dates. Our reservations team will confirm availability and the final offer.
+  </div>
+
+  <div id="message" aria-live="polite"></div>
 </form>
 
 <section class="offer" id="offer">
- <div class="christmas-label">🎄 Special Christmas Offer · Limited Time Only</div>
- <h2>Enjoy 30% OFF</h2>
- <p>Celebrate Christmas at Palm Royale Dubai. Get an exclusive 30% discount when you pay the full confirmed booking amount using USDT on the TRC20 network. This seasonal promotion is available for a limited time only. The hotel will confirm offer validity, room availability and the final payable amount.</p>
- <a class="btn" href="#book">CLAIM CHRISTMAS OFFER</a>
+  <div class="christmas-label">🎄 Special Christmas Offer · Limited Time Only</div>
+  <h2>Enjoy 30% OFF</h2>
+  <p>Celebrate Christmas at Palm Royale Dubai. Get an exclusive 30% discount when you pay the full confirmed booking amount using USDT on the TRC20 network. This seasonal promotion is available for a limited time only. The hotel will confirm offer validity, room availability and the final payable amount.</p>
+  <a class="btn" href="#book">CLAIM CHRISTMAS OFFER</a>
 </section>
 
 <section class="usdt-section" id="usdt-payment">
- <div class="usdt-pill">USDT · TRC20 NETWORK · TRUST WALLET</div>
- <h2>Pay with USDT & Save 30%</h2>
- <p>Choose USDT TRC20 as your payment preference and receive the limited-time Christmas discount on the full booking amount. The discounted amount will be calculated using your selected room and number of nights.</p>
- <p>Payment is intended to be made in full after the hotel confirms your booking and final amount.</p>
- <div class="usdt-warning"><strong>Payment details coming soon.</strong><br>Our official Trust Wallet receiving address and QR code will be added here. Please do not send any USDT until the hotel provides and confirms its official payment details directly.</div>
+  <div class="usdt-pill">USDT · TRC20 NETWORK · TRUST WALLET</div>
+  <h2>Pay with USDT & Save 30%</h2>
+  <p>Choose USDT TRC20 as your payment preference and receive the limited-time Christmas discount on the full booking amount. The discounted amount will be calculated using your selected room and number of nights.</p>
+  <p>Payment is intended to be made in full after the hotel confirms your booking and final amount.</p>
+  <div class="usdt-warning">
+    <strong>Payment details coming soon.</strong><br>
+    Our official Trust Wallet receiving address and QR code will be added here. Please do not send any USDT until the hotel provides and confirms its official payment details directly.
+  </div>
 </section>
 
 <section class="hotel-details" id="about">
- <div class="description">
-  <div class="eyebrow">Discover Palm Royale</div>
-  <h2>A Stay Beyond Expectations</h2>
-  <p>Welcome to Palm Royale Dubai, where comfort meets refined elegance. Discover thoughtfully designed spaces, relaxing surroundings and memorable moments. Whether you are visiting for leisure or business, enjoy a stay designed around comfort, convenience and hospitality. Explore the city, unwind in your own space and make every moment of your Dubai experience special.</p>
- </div>
- <div class="amenities-heading" id="amenities"><div class="eyebrow">Designed Around You</div><h2>Hotel Amenities & Services</h2></div>
- <div class="amenities-grid">
-  <div class="amenity"><span class="amenity-icon">⌁</span>Free Internet Access</div>
-  <div class="amenity"><span class="amenity-icon">♨</span>On-Site Restaurant</div>
-  <div class="amenity"><span class="amenity-icon">♧</span>Room Service</div>
-  <div class="amenity"><span class="amenity-icon">⚖</span>Fitness Center</div>
-  <div class="amenity"><span class="amenity-icon">≋</span>Swimming Pool</div>
-  <div class="amenity"><span class="amenity-icon">✿</span>Spa & Wellness</div>
-  <div class="amenity"><span class="amenity-icon">▣</span>In-Room Entertainment</div>
-  <div class="amenity"><span class="amenity-icon">▤</span>Business Services</div>
-  <div class="amenity"><span class="amenity-icon">♧</span>Laundry Service</div>
-  <div class="amenity"><span class="amenity-icon">♙</span>Concierge Service</div>
- </div>
+  <div class="description">
+    <div class="eyebrow">Discover Palm Royale</div>
+    <h2>A Stay Beyond Expectations</h2>
+    <p>
+      Welcome to Palm Royale Dubai, where comfort meets refined elegance.
+      Discover thoughtfully designed spaces, relaxing surroundings and
+      memorable moments. Whether you are visiting for leisure or business,
+      enjoy a stay designed around comfort, convenience and hospitality.
+      Explore the city, unwind in your own space and make every moment
+      of your Dubai experience special.
+    </p>
+  </div>
+
+  <div class="amenities-heading" id="amenities">
+    <div class="eyebrow">Designed Around You</div>
+    <h2>Hotel Amenities & Services</h2>
+  </div>
+
+  <div class="amenities-grid">
+    <div class="amenity"><span class="amenity-icon">⌁</span>Free Internet Access</div>
+    <div class="amenity"><span class="amenity-icon">♨</span>On-Site Restaurant</div>
+    <div class="amenity"><span class="amenity-icon">♧</span>Room Service</div>
+    <div class="amenity"><span class="amenity-icon">⚖</span>Fitness Center</div>
+    <div class="amenity"><span class="amenity-icon">≋</span>Swimming Pool</div>
+    <div class="amenity"><span class="amenity-icon">✿</span>Spa & Wellness</div>
+    <div class="amenity"><span class="amenity-icon">▣</span>In-Room Entertainment</div>
+    <div class="amenity"><span class="amenity-icon">▤</span>Business Services</div>
+    <div class="amenity"><span class="amenity-icon">♧</span>Laundry Service</div>
+    <div class="amenity"><span class="amenity-icon">♙</span>Concierge Service</div>
+  </div>
 </section>
 
 <section id="rooms">
- <div class="intro">
-  <div class="eyebrow">Stay in your own style</div>
-  <h2>Rooms & Suites</h2>
-  <p>Beautifully considered spaces for slow mornings, restful nights and time well spent. Choose your preferred room category and enquire directly with our reservations team.</p>
-  <p class="price-note">Room photographs are illustrative references. Please replace them with actual hotel room and washroom photographs before publishing.</p>
- </div>
- <div class="rooms">
-  <article class="room">
-   <div class="room-gallery">
-    <figure><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80" alt="Deluxe room bedroom"><figcaption>Bedroom</figcaption></figure>
-    <figure><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=900&q=80" alt="Deluxe room bathroom"><figcaption>Washroom</figcaption></figure>
-   </div>
-   <div class="room-content">
-    <h3>Deluxe Room</h3><p>A calm, welcoming retreat with considered details and space to unwind.</p>
-    <div class="room-price"><strong>₹32,000 / night</strong><span>Approx. US$360 / night</span><div class="usdt-rate">₹22,400 / night with USDT<small>30% Christmas discount · Full USDT TRC20 payment</small></div><small>Final offer and payable amount confirmed by hotel.</small></div>
-    <ul class="room-details"><li>60 m² room size</li><li>1 Single Bed and Sofa Bed</li><li>Private Suite</li><li>Air Conditioning</li><li>Ensuite Bathroom</li><li>Slippers and Wardrobe</li><li>City View</li><li>Flat-screen TV</li><li>Electric Kettle</li><li>Free Wi-Fi</li><li>Breakfast Included</li></ul>
-    <button type="button" data-room="Deluxe Room">RESERVE THIS ROOM</button>
-   </div>
-  </article>
-  <article class="room">
-   <div class="room-gallery">
-    <figure><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80" alt="Sea view room bedroom"><figcaption>Bedroom</figcaption></figure>
-    <figure><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Sea view room bathroom"><figcaption>Washroom</figcaption></figure>
-   </div>
-   <div class="room-content">
-    <h3>Sea View Room</h3><p>Wake up to a refreshing outlook and a little more horizon each day.</p>
-    <div class="room-price"><strong>₹38,000 / night</strong><span>Approx. US$425 / night</span><div class="usdt-rate">₹26,600 / night with USDT<small>30% Christmas discount · Full USDT TRC20 payment</small></div><small>Final offer and payable amount confirmed by hotel.</small></div>
-    <ul class="room-details"><li>70 m² room size</li><li>1 Double Bed and Sofa Bed</li><li>Private Suite</li><li>Air Conditioning</li><li>Ensuite Bathroom</li><li>Slippers and Wardrobe</li><li>Sea View</li><li>Flat-screen TV</li><li>Electric Kettle</li><li>Free Wi-Fi</li><li>Breakfast Included</li></ul>
-    <button type="button" data-room="Sea View Room">RESERVE THIS ROOM</button>
-   </div>
-  </article>
-  <article class="room">
-   <div class="room-gallery">
-    <figure><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" alt="Royale suite bedroom"><figcaption>Bedroom</figcaption></figure>
-    <figure><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80" alt="Royale suite bathroom"><figcaption>Washroom</figcaption></figure>
-   </div>
-   <div class="room-content">
-    <h3>Royale Suite</h3><p>Extra space to settle in, recharge and make the stay your own.</p>
-    <div class="room-price"><strong>₹48,000 / night</strong><span>Approx. US$540 / night</span><div class="usdt-rate">₹33,600 / night with USDT<small>30% Christmas discount · Full USDT TRC20 payment</small></div><small>Final offer and payable amount confirmed by hotel.</small></div>
-    <ul class="room-details"><li>80 m² room size</li><li>1 King Bed and Larger Sofa Bed</li><li>Private Suite</li><li>Air Conditioning</li><li>Ensuite Bathroom</li><li>Slippers and Wardrobe</li><li>Premium View</li><li>Flat-screen TV</li><li>Electric Kettle</li><li>Free Wi-Fi</li><li>Breakfast Included</li></ul>
-    <button type="button" data-room="Royale Suite">RESERVE THIS ROOM</button>
-   </div>
-  </article>
- </div>
- <p class="price-note">Prices are displayed per night in INR and approximate USD. Special offers, taxes, inclusions and final payable rates will be confirmed by the hotel.</p>
+  <div class="intro">
+    <div class="eyebrow">Stay in your own style</div>
+    <h2>Rooms & Suites</h2>
+    <p>Beautifully considered spaces for slow mornings, restful nights and time well spent. Choose your preferred room category and enquire directly with our reservations team.</p>
+    <p class="price-note">Room photographs are illustrative references. Please replace them with actual hotel room and washroom photographs before publishing.</p>
+  </div>
+
+  <div class="rooms">
+
+    <article class="room">
+      <div class="room-gallery">
+        <figure><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1776763018821-8feeaeeee0a5?auto=format&fit=crop&w=1100&q=85" alt="Deluxe room bedroom"><figcaption>Bedroom</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1744869524920-f0efc925b82f?auto=format&fit=crop&w=1100&q=85" alt="Deluxe room bathroom"><figcaption>Washroom</figcaption></figure>
+      </div>
+      <div class="room-content">
+        <h3>Deluxe Room</h3>
+        <p>A calm, welcoming retreat with considered details and space to unwind.</p>
+        <div class="room-price">
+          <strong>₹32,000 / night</strong>
+          <span>Approx. US$360 / night</span>
+          <div class="usdt-rate">₹22,400 / night with USDT
+            <small>30% Christmas discount · Full USDT TRC20 payment</small>
+          </div>
+          <small>Final offer and payable amount confirmed by hotel.</small>
+        </div>
+        <ul class="room-details">
+          <li>60 m² room size</li>
+          <li>1 Single Bed and Sofa Bed</li>
+          <li>Private Suite</li>
+          <li>Air Conditioning</li>
+          <li>Ensuite Bathroom</li>
+          <li>Slippers and Wardrobe</li>
+          <li>City View</li>
+          <li>Flat-screen TV</li>
+          <li>Electric Kettle</li>
+          <li>Free Wi-Fi</li>
+          <li>Breakfast Included</li>
+        </ul>
+        <button type="button" data-room="Deluxe Room">RESERVE THIS ROOM</button>
+      </div>
+    </article>
+
+    <article class="room">
+      <div class="room-gallery">
+        <figure><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1718942899965-4fc10607d805?auto=format&fit=crop&w=1100&q=85" alt="Sea view room bedroom"><figcaption>Bedroom</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1764551322786-54a994923d8f?auto=format&fit=crop&w=1100&q=85" alt="Sea view room bathroom"><figcaption>Washroom</figcaption></figure>
+      </div>
+      <div class="room-content">
+        <h3>Sea View Room</h3>
+        <p>Wake up to a refreshing outlook and a little more horizon each day.</p>
+        <div class="room-price">
+          <strong>₹38,000 / night</strong>
+          <span>Approx. US$425 / night</span>
+          <div class="usdt-rate">₹26,600 / night with USDT
+            <small>30% Christmas discount · Full USDT TRC20 payment</small>
+          </div>
+          <small>Final offer and payable amount confirmed by hotel.</small>
+        </div>
+        <ul class="room-details">
+          <li>70 m² room size</li>
+          <li>1 Double Bed and Sofa Bed</li>
+          <li>Private Suite</li>
+          <li>Air Conditioning</li>
+          <li>Ensuite Bathroom</li>
+          <li>Slippers and Wardrobe</li>
+          <li>Sea View</li>
+          <li>Flat-screen TV</li>
+          <li>Electric Kettle</li>
+          <li>Free Wi-Fi</li>
+          <li>Breakfast Included</li>
+        </ul>
+        <button type="button" data-room="Sea View Room">RESERVE THIS ROOM</button>
+      </div>
+    </article>
+
+    <article class="room">
+      <div class="room-gallery">
+        <figure><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1792744837464-49d763abcd17?auto=format&fit=crop&w=1100&q=85" alt="Royale suite bedroom"><figcaption>Bedroom</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1721523262937-96bcb30ca227?auto=format&fit=crop&w=1100&q=85" alt="Royale suite bathroom"><figcaption>Washroom</figcaption></figure>
+      </div>
+      <div class="room-content">
+        <h3>Royale Suite</h3>
+        <p>Extra space to settle in, recharge and make the stay your own.</p>
+        <div class="room-price">
+          <strong>₹48,000 / night</strong>
+          <span>Approx. US$540 / night</span>
+          <div class="usdt-rate">₹33,600 / night with USDT
+            <small>30% Christmas discount · Full USDT TRC20 payment</small>
+          </div>
+          <small>Final offer and payable amount confirmed by hotel.</small>
+        </div>
+        <ul class="room-details">
+          <li>80 m² room size</li>
+          <li>1 King Bed and Larger Sofa Bed</li>
+          <li>Private Suite</li>
+          <li>Air Conditioning</li>
+          <li>Ensuite Bathroom</li>
+          <li>Slippers and Wardrobe</li>
+          <li>Premium View</li>
+          <li>Flat-screen TV</li>
+          <li>Electric Kettle</li>
+          <li>Free Wi-Fi</li>
+          <li>Breakfast Included</li>
+        </ul>
+        <button type="button" data-room="Royale Suite">RESERVE THIS ROOM</button>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="price-note">
+    Prices are displayed per night in INR and approximate USD. Special offers, taxes, inclusions and final payable rates will be confirmed by the hotel.
+  </p>
 </section>
 
+<!-- GUEST REVIEWS -->
 <section class="reviews-section" id="guest-reviews">
- <div class="reviews-inner">
-  <div class="reviews-heading">
-   <div class="eyebrow">Guest Experiences</div><h2>Our Guests Love Us</h2><div class="review-stars">★★★★★</div><p class="reviews-tagline">A Memorable Stay in Dubai</p>
+  <div class="reviews-inner">
+
+    <div class="reviews-heading">
+      <div class="eyebrow">Guest Experiences</div>
+      <h2>Our Guests Love Us</h2>
+      <div class="review-stars">★★★★★</div>
+      <p class="reviews-tagline">A Memorable Stay in Dubai</p>
+    </div>
+
+    <div class="review-cards">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <h3>Thoughtful Comfort</h3>
+        <p>Discover relaxing spaces and a comfortable stay experience.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <h3>Memorable Moments</h3>
+        <p>Make your Dubai visit special with a stay designed around comfort.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <h3>Warm Hospitality</h3>
+        <p>Enjoy a welcoming atmosphere throughout your stay.</p>
+      </div>
+    </div>
+
   </div>
-  <div class="review-cards">
-   <div class="review-card"><div class="review-stars">★★★★★</div><h3>Thoughtful Comfort</h3><p>Discover relaxing spaces and a comfortable stay experience.</p></div>
-   <div class="review-card"><div class="review-stars">★★★★★</div><h3>Memorable Moments</h3><p>Make your Dubai visit special with a stay designed around comfort.</p></div>
-   <div class="review-card"><div class="review-stars">★★★★★</div><h3>Warm Hospitality</h3><p>Enjoy a welcoming atmosphere throughout your stay.</p></div>
-  </div>
- </div>
 </section>
 
 <section class="feature" id="experience">
- <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85" alt="Luxury resort pool">
- <div><div class="eyebrow">The Palm, your way</div><h2>Make room for remarkable.</h2><p>From poolside afternoons to evenings by the water, shape your stay around the moments that matter. Enjoy a comfortable setting for a memorable Dubai getaway.</p></div>
+  <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85" alt="Luxury resort pool">
+  <div>
+    <div class="eyebrow">The Palm, your way</div>
+    <h2>Make room for remarkable.</h2>
+    <p>From poolside afternoons to evenings by the water, shape your stay around the moments that matter. Enjoy a comfortable setting for a memorable Dubai getaway.</p>
+  </div>
 </section>
+
 </main>
 
-<div class="notice">Availability and rates are confirmed by the reservations team. An enquiry is not a confirmed reservation until you receive written confirmation from the hotel.</div>
+<div class="notice">
+  Availability and rates are confirmed by the reservations team.
+  An enquiry is not a confirmed reservation until you receive written confirmation from the hotel.
+</div>
 
 <footer id="contact">
- <div class="footer-grid">
-  <div class="footer-brand">
-   <div class="logo">PALM ROYALE<small>D U B A I</small></div>
-   <p>A refined island stay in Dubai. For reservations, partnerships and guest assistance, connect with our team.</p>
-   <button class="wa-btn footer-contact" type="button" id="footerWhatsApp">CONTACT ON WHATSAPP</button>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        PALM ROYALE
+        <small>D U B A I</small>
+      </div>
+      <p>A refined island stay in Dubai. For reservations, partnerships and guest assistance, connect with our team.</p>
+      <button class="wa-btn footer-contact" type="button" id="footerWhatsApp">CONTACT ON WHATSAPP</button>
+    </div>
+
+    <div class="footer-column">
+      <h3>Work With Us</h3>
+      <a href="#contact">Small & Midsize Business Program</a>
+      <a href="#contact">Travel Professionals</a>
+      <a href="#contact">Group Partners</a>
+      <a href="#contact">Hotel Development</a>
+      <a href="#contact">Affiliates</a>
+      <a href="#contact">Advertise With Us</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Find Help</h3>
+      <a href="#contact">Help & Contact Us</a>
+      <a href="#book">Look Up Reservation</a>
+      <a href="#contact">Global Reservation Phone Numbers</a>
+      <a href="#rooms">Best Rate Guarantee · Ask Our Team</a>
+      <a href="#contact">Missing Stay Form · Guest Assistance</a>
+      <a href="#about">Site Map · Explore the Hotel</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Privacy & Terms</h3>
+      <a href="#privacy-note">Tracking & Privacy Information</a>
+      <a href="#privacy-note">Privacy Notice</a>
+      <a href="#privacy-note">Your Privacy Choices</a>
+      <a href="#booking-terms">Terms of Use</a>
+      <a href="#booking-terms">Booking Terms & Conditions</a>
+      <a href="#booking-terms">Program Terms & Conditions</a>
+      <a href="#booking-terms">Sustainability in the Supply Chain</a>
+    </div>
   </div>
-  <div class="footer-column">
-   <h3>Work With Us</h3>
-   <a href="#contact">Small & Midsize Business Program</a><a href="#contact">Travel Professionals</a><a href="#contact">Group Partners</a><a href="#contact">Hotel Development</a><a href="#contact">Affiliates</a><a href="#contact">Advertise With Us</a>
+
+  <div class="footer-legal-note" id="privacy-note">
+    <strong>Privacy information:</strong> When you submit a booking enquiry, the details you enter are used to prepare a message for you to send to the hotel through WhatsApp. This static website does not provide account login, online payment processing, or tracking-preference controls.
   </div>
-  <div class="footer-column">
-   <h3>Find Help</h3>
-   <a href="#contact">Help & Contact Us</a><a href="#book">Look Up Reservation</a><a href="#contact">Contact Our Reservations Team</a><a href="#rooms">Best Rate Guarantee · Ask Our Team</a><a href="#contact">Guest Assistance</a><a href="#about">Site Map · Explore the Hotel</a>
+  <div class="footer-legal-note" id="booking-terms">
+    <strong>Booking information:</strong> A website enquiry is not a confirmed reservation. Room availability, final rates, taxes, inclusions, cancellation conditions and payment instructions must be confirmed in writing by the hotel before payment. Do not send USDT until official payment details have been provided and verified.
   </div>
-  <div class="footer-column">
-   <h3>Privacy & Terms</h3>
-   <a href="#privacy-note">Tracking Preferences & Privacy</a><a href="#privacy-note">Privacy Notice</a><a href="#privacy-note">Your Privacy Choices</a><a href="#booking-terms">Terms of Use</a><a href="#booking-terms">Booking Terms & Conditions</a><a href="#booking-terms">Program Terms & Conditions</a><a href="#booking-terms">Sustainability in the Supply Chain</a>
+  <div class="footer-bottom">
+    <span>© <span id="footerYear">2026</span> Palm Royale Dubai. All rights reserved.</span>
+    <span>Palm Jumeirah · Dubai · United Arab Emirates</span>
   </div>
- </div>
- <div class="footer-legal-note" id="privacy-note"><strong>Privacy information:</strong> When you submit a booking enquiry, the details you enter are used to prepare a message for you to send to the hotel through WhatsApp. This static website does not provide account login, online payment processing, or tracking-preference controls.</div>
- <div class="footer-legal-note" id="booking-terms"><strong>Booking information:</strong> A website enquiry is not a confirmed reservation. Room availability, final rates, taxes, inclusions, cancellation conditions and payment instructions must be confirmed in writing by the hotel before payment. Do not send USDT until official payment details have been provided and verified.</div>
- <div class="footer-bottom"><span>© <span id="footerYear">2026</span> Palm Royale Dubai. All rights reserved.</span><span>Palm Jumeirah · Dubai · United Arab Emirates</span></div>
 </footer>
 
 <script>
-const WHATSAPP_NUMBER='919521205463';
-const ci=document.getElementById('ci');
-const co=document.getElementById('co');
-const msg=document.getElementById('message');
-const roomSelect=document.getElementById('roomtype');
-const paymentSelect=document.getElementById('paymentMethod');
-const roomRates={
- "Deluxe Room":{inr:32000,usd:"US$360",discounted:22400},
- "Sea View Room":{inr:38000,usd:"US$425",discounted:26600},
- "Royale Suite":{inr:48000,usd:"US$540",discounted:33600}
+const WHATSAPP_NUMBER = '919521205463';
+
+const ci = document.getElementById('ci');
+const co = document.getElementById('co');
+const msg = document.getElementById('message');
+const roomSelect = document.getElementById('roomtype');
+const paymentSelect = document.getElementById('paymentMethod');
+
+const roomRates = {
+  "Deluxe Room": {inr:32000, usd:"US$360", discounted:22400},
+  "Sea View Room": {inr:38000, usd:"US$425", discounted:26600},
+  "Royale Suite": {inr:48000, usd:"US$540", discounted:33600}
 };
-const d=new Date();
-const today=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
-ci.min=today;co.min=today;
+
+/* DATE VALIDATION */
+const d = new Date();
+const today = new Date(
+  d.getTime() - d.getTimezoneOffset() * 60000
+).toISOString().slice(0,10);
+
+ci.min = today;
+co.min = today;
+
 ci.addEventListener('change',function(){
- co.min=ci.value||today;
- if(co.value&&co.value<=ci.value)co.value='';
-});
-document.querySelectorAll('[data-room]').forEach(function(button){
- button.addEventListener('click',function(){
-  roomSelect.value=button.dataset.room;
-  document.getElementById('book').scrollIntoView({behavior:'smooth'});
- });
-});
-function openWhatsApp(message){
- const url='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message);
- window.location.href=url;
-}
-document.getElementById('book').addEventListener('submit',function(e){
- e.preventDefault();
- if(!ci.value||!co.value||co.value<=ci.value){
-  msg.style.display='block';
-  msg.textContent='Please select valid dates. Check-out must be after check-in.';
-  msg.scrollIntoView({behavior:'smooth',block:'nearest'});
-  return;
- }
- const selectedRoom=roomSelect.value;
- const paymentMethod=paymentSelect.value;
- const rate=roomRates[selectedRoom];
- const checkInDate=new Date(ci.value+'T00:00:00');
- const checkOutDate=new Date(co.value+'T00:00:00');
- const nights=Math.round((checkOutDate-checkInDate)/86400000);
- const guests=document.getElementById('guests').value;
- const priceText=rate?'₹'+rate.inr.toLocaleString('en-IN')+' / night (approx. '+rate.usd+')':'Room rate to be confirmed after room selection.';
- let paymentText='';
- let amountText='';
- let previewHtml='';
- if(paymentMethod==='USDT TRC20'){
-  if(rate){
-   const discountedTotal=rate.discounted*nights;
-   amountText='Indicative Christmas offer total: ₹'+discountedTotal.toLocaleString('en-IN')+' for '+nights+' night(s), after 30% discount.';
-  }else{
-   amountText='30% Christmas discount will be calculated after the room category and final rate are confirmed.';
+  co.min = ci.value || today;
+  if(co.value && co.value <= ci.value){
+    co.value = '';
   }
-  paymentText='USDT TRC20 — full booking amount; limited-time Christmas 30% discount requested.';
-  previewHtml=`<div class="payment-preview"><strong>🎄 Christmas USDT offer selected</strong><br>${amountText}<br><span>Payment network: USDT TRC20 (TRON) · Wallet: Trust Wallet</span><br><span>Official wallet address and QR code are not available on the website yet. Do not send payment until the hotel confirms the booking and shares its official payment details.</span><div class="payment-unavailable">USDT PAYMENT DETAILS COMING SOON</div></div>`;
- }else{
-  amountText='No automatic 30% discount. Ask the hotel for a special WhatsApp offer.';
-  paymentText='Other payment method — please share available payment options and any special offer.';
-  previewHtml=`<div class="payment-preview"><strong>Special offer by enquiry</strong><br>${amountText}</div>`;
- }
- const bookingMessage=`Hello Palm Royale Dubai,
+});
+
+/* ROOM SELECTION */
+document.querySelectorAll('[data-room]').forEach(function(button){
+  button.addEventListener('click',function(){
+    roomSelect.value = button.dataset.room;
+    document.getElementById('book').scrollIntoView({behavior:'smooth'});
+  });
+});
+
+/* WHATSAPP */
+function openWhatsApp(message){
+  const url = 'https://wa.me/' + WHATSAPP_NUMBER +
+    '?text=' + encodeURIComponent(message);
+  window.location.href = url;
+}
+
+/* BOOKING ENQUIRY */
+document.getElementById('book').addEventListener('submit',function(e){
+  e.preventDefault();
+
+  if(!ci.value || !co.value || co.value <= ci.value){
+    msg.style.display = 'block';
+    msg.textContent =
+      'Please select valid dates. Check-out must be after check-in.';
+    msg.scrollIntoView({behavior:'smooth',block:'nearest'});
+    return;
+  }
+
+  const selectedRoom = roomSelect.value;
+  const paymentMethod = paymentSelect.value;
+  const rate = roomRates[selectedRoom];
+  const checkInDate = new Date(ci.value + 'T00:00:00');
+  const checkOutDate = new Date(co.value + 'T00:00:00');
+  const nights = Math.round((checkOutDate - checkInDate) / 86400000);
+  const guests = document.getElementById('guests').value;
+
+  const priceText = rate
+    ? '₹' + rate.inr.toLocaleString('en-IN') + ' / night (approx. ' + rate.usd + ')'
+    : 'Room rate to be confirmed after room selection.';
+
+  let paymentText = '';
+  let amountText = '';
+  let previewHtml = '';
+
+  if(paymentMethod === 'USDT TRC20'){
+    if(rate){
+      const discountedTotal = rate.discounted * nights;
+      amountText = 'Indicative Christmas offer total: ₹' +
+        discountedTotal.toLocaleString('en-IN') +
+        ' for ' + nights + ' night(s), after 30% discount.';
+    } else {
+      amountText = '30% Christmas discount will be calculated after the room category and final rate are confirmed.';
+    }
+    paymentText = 'USDT TRC20 — full booking amount; limited-time Christmas 30% discount requested.';
+    previewHtml = `
+      <div class="payment-preview">
+        <strong>🎄 Christmas USDT offer selected</strong><br>
+        ${amountText}<br>
+        <span>Payment network: USDT TRC20 (TRON) · Wallet: Trust Wallet</span><br>
+        <span>Official wallet address and QR code are not available on the website yet. Do not send payment until the hotel confirms the booking and shares its official payment details.</span>
+        <div class="payment-unavailable">USDT PAYMENT DETAILS COMING SOON</div>
+      </div>`;
+  } else {
+    amountText = 'No automatic 30% discount. Ask the hotel for a special WhatsApp offer.';
+    paymentText = 'Other payment method — please share available payment options and any special offer.';
+    previewHtml = `
+      <div class="payment-preview">
+        <strong>Special offer by enquiry</strong><br>
+        ${amountText}
+      </div>`;
+  }
+
+  const bookingMessage =
+`Hello Palm Royale Dubai,
 
 I would like to enquire about a room booking.
 
@@ -408,42 +1181,88 @@ ${amountText}
 Please confirm actual room availability, the final payable amount, applicable taxes, payment instructions and booking terms.
 
 Thank you.`;
- msg.style.display='block';
- msg.innerHTML=`<div id="bookingStatus">AVAILABLE FOR ENQUIRY</div><strong>Your booking enquiry is ready.</strong><div id="bookingSummary"></div>${previewHtml}<div class="message-actions"><button class="btn" type="button" id="bookWhatsApp">SEND ENQUIRY ON WHATSAPP</button></div><p>“Available for enquiry” does not mean live inventory has been checked or a room is reserved. Your stay is confirmed only after written confirmation from the hotel. The 30% Christmas discount is subject to hotel confirmation and verified full USDT TRC20 payment.</p>`;
- document.getElementById('bookingSummary').textContent=`Check-in: ${ci.value}
+
+  msg.style.display = 'block';
+  msg.innerHTML = `
+    <div id="bookingStatus">AVAILABLE FOR ENQUIRY</div>
+    <strong>Your booking enquiry is ready.</strong>
+    <div id="bookingSummary"></div>
+    ${previewHtml}
+    <div class="message-actions">
+      <button class="btn" type="button" id="bookWhatsApp">
+        SEND ENQUIRY ON WHATSAPP
+      </button>
+    </div>
+    <p>“Available for enquiry” does not mean live inventory has been checked or a room is reserved. Your stay is confirmed only after written confirmation from the hotel. The 30% Christmas discount is subject to hotel confirmation and verified full USDT TRC20 payment.</p>
+  `;
+
+  document.getElementById('bookingSummary').textContent =
+`Check-in: ${ci.value}
 Check-out: ${co.value}
 Guests: ${guests}
 Room preference: ${selectedRoom}
 Displayed rate: ${priceText}
 Payment preference: ${paymentMethod}
 ${amountText}`;
- document.getElementById('bookWhatsApp').addEventListener('click',function(){openWhatsApp(bookingMessage)});
- msg.scrollIntoView({behavior:'smooth',block:'nearest'});
-});
-document.getElementById('footerWhatsApp').addEventListener('click',function(){
- openWhatsApp('Hello Palm Royale Dubai, I would like to enquire about room bookings and your special offers. Please share availability and rates.');
+
+  document.getElementById('bookWhatsApp').addEventListener('click',function(){
+    openWhatsApp(bookingMessage);
+  });
+
+  msg.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 
-/* MANUAL SLIDER — NO AUTOMATIC MOVEMENT */
-const slides=Array.from(document.querySelectorAll('.hero-slide'));
-const dots=Array.from(document.querySelectorAll('.slider-dot'));
-const hero=document.querySelector('.hero');
-let currentSlide=0;
-let touchStartX=0;
+/* FOOTER WHATSAPP */
+document.getElementById('footerWhatsApp').addEventListener('click',function(){
+  openWhatsApp(
+    'Hello Palm Royale Dubai, I would like to enquire about room bookings and your special offers. Please share availability and rates.'
+  );
+});
+
+/* MANUAL HERO SLIDER — NO AUTOMATIC MOVEMENT */
+const slides = Array.from(document.querySelectorAll('.hero-slide'));
+const dots = Array.from(document.querySelectorAll('.slider-dot'));
+const hero = document.querySelector('.hero');
+let currentSlide = 0;
+let touchStartX = 0;
+
 function showSlide(index){
- currentSlide=(index+slides.length)%slides.length;
- slides.forEach(function(slide,i){slide.classList.toggle('active',i===currentSlide)});
- dots.forEach(function(dot,i){dot.classList.toggle('active',i===currentSlide)});
+  currentSlide = (index + slides.length) % slides.length;
+
+  slides.forEach(function(slide,i){
+    slide.classList.toggle('active',i === currentSlide);
+  });
+  dots.forEach(function(dot,i){
+    dot.classList.toggle('active',i === currentSlide);
+  });
 }
-document.getElementById('prevSlide').addEventListener('click',function(){showSlide(currentSlide-1)});
-document.getElementById('nextSlide').addEventListener('click',function(){showSlide(currentSlide+1)});
-dots.forEach(function(dot,index){dot.addEventListener('click',function(){showSlide(index)})});
-hero.addEventListener('touchstart',function(e){touchStartX=e.changedTouches[0].screenX},{passive:true});
+
+document.getElementById('prevSlide').addEventListener('click',function(){
+  showSlide(currentSlide - 1);
+});
+
+document.getElementById('nextSlide').addEventListener('click',function(){
+  showSlide(currentSlide + 1);
+});
+
+dots.forEach(function(dot,index){
+  dot.addEventListener('click',function(){
+    showSlide(index);
+  });
+});
+
+hero.addEventListener('touchstart',function(e){
+  touchStartX = e.changedTouches[0].screenX;
+},{passive:true});
+
 hero.addEventListener('touchend',function(e){
- const touchEndX=e.changedTouches[0].screenX;
- const difference=touchEndX-touchStartX;
- if(Math.abs(difference)>45)showSlide(currentSlide+(difference<0?1:-1));
+  const touchEndX = e.changedTouches[0].screenX;
+  const difference = touchEndX - touchStartX;
+  if(Math.abs(difference) > 45){
+    showSlide(currentSlide + (difference < 0 ? 1 : -1));
+  }
 },{passive:true});
 </script>
+
 </body>
 </html>
